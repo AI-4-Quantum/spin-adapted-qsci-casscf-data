@@ -1,0 +1,7 @@
+run step3_c2h_ext_socket_B5_Fe2S2c2h_sqdrift_bsloc_s2 socket --solver sqd-csf --accumulate --sampler sqdrift --sqdrift-reference bs-localized --natural-orbitals --freeze-tol 2e-6 --freeze-after 3 --shots 1000 --seed 2
+final energy -5092.73443318
+convergence Convergence 15
+rasscf iterations 15
+solver calls 16
+wall seconds 304
+final subspace 1978 configurations / 2791 CSFs

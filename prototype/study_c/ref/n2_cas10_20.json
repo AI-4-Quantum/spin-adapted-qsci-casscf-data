@@ -1,0 +1,14 @@
+{
+ "fcidump": "prototype/study_c/fcidump/n2_cas10_20/n2.FciDmp",
+ "norb": 20,
+ "nelec": [
+  5,
+  5
+ ],
+ "irrep": 0,
+ "energy": -109.21584650347734,
+ "n_determinants": 240374016,
+ "n_nonzero": 30053952,
+ "seconds": 3489.8416352272034,
+ "peak_rss_gb": 9.625621795654297
+}

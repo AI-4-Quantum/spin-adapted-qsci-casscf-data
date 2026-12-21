@@ -1,0 +1,8 @@
+{
+ "fcidump": "prototype/study_c/fe2s2_22_16_rohf/can.FciDmp",
+ "e_min": -71.00384590582962,
+ "e_max": -53.89595737914734,
+ "dt": 0.1836341550092529,
+ "lanczos_steps": 15,
+ "seconds": 305.8582363128662
+}

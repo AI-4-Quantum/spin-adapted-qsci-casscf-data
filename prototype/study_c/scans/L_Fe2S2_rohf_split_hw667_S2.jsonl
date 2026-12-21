@@ -1,0 +1,1 @@
+{"kind": "ladder", "system": "Fe2S2_22_16_rohf_split", "sampler": "hw", "seed": 0, "shots": 1000500, "shots_per_circuit": 667, "hw": "../../qpu/sqdrift_hw/hw/Fe2S2_22_split_N50_s0_k500", "valid": 0.2403168415792104, "n_conf": 21040, "csf_E_2": -5092.742313161578, "csf_n_2": 636687, "t_2": 3984.3645102977753}

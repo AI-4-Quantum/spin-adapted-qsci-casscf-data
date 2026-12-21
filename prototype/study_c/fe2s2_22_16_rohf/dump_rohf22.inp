@@ -1,0 +1,42 @@
+* FCIDUMP of CAS(22e,16o) in the high-spin ROHF orbitals of [Fe2S2(SCH3)4]2- (study_a_orbitals/fe2s2/rohf.RasOrb, C1):
+* the ten singly occupied Fe 3d orbitals (89-98) and the six doubly occupied orbitals with the largest bridging-S 3p
+* population (75-79, 84; select_s3p_rohf.txt), moved to positions 83-88 with ALTEr. One call of the external NECI path,
+* grab.sh keeps the file.
+&GATEWAY
+coord
+geometry_Fe2S2.xyz
+basis
+FE.ANO-RCC-VDZ, ANO-RCC-MB
+group
+nosym
+
+&SEWARD
+
+>>> COPY $CurrDir/orbitals.RasOrb INPORB
+
+&RASSCF
+LumOrb
+NACTEL
+22 0 0
+Inactive
+82
+Ras2
+16
+Symmetry
+1
+Spin
+1
+ALTEr
+5
+1 75 83
+1 76 85
+1 77 86
+1 78 87
+1 79 88
+ITERation
+1 100
+NECI
+TOTAlwalkers
+ 1000
+RDMLinspace
+ 2000 10 100

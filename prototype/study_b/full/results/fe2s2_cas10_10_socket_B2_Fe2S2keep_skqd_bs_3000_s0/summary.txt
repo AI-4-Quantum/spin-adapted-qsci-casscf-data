@@ -1,0 +1,7 @@
+run fe2s2_cas10_10_socket_B2_Fe2S2keep_skqd_bs_3000_s0 socket --solver sqd-csf --accumulate --sampler skqd --skqd-krylov-dim 10 --skqd-reference 11111000000000011111 --shots 3000 --seed 0
+final energy -5092.73337132
+convergence Convergence 49
+rasscf iterations 49
+solver calls 50
+wall seconds 1795
+final subspace 66 configurations / 796 CSFs

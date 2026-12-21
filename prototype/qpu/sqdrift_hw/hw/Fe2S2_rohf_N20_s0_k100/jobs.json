@@ -1,0 +1,60 @@
+[
+ {
+  "job": 0,
+  "job_id": "dce5bm0m0k8s738m1i9g",
+  "submitted_at": "2026-12-11T19:58:11+00:00",
+  "n_circuits": 150,
+  "first_circuit": 0,
+  "shots": 3334,
+  "estimate_s": 32.80471644800003,
+  "usage_s": 22,
+  "status": "DONE",
+  "metrics": {
+   "timestamps": {
+    "created": "2026-12-11T19:58:16.445404Z",
+    "finished": "2026-12-11T20:00:31.47399Z",
+    "running": "2026-12-11T19:58:17.187649Z"
+   },
+   "usage": {
+    "quantum_seconds": 22,
+    "seconds": 22,
+    "status": "complete"
+   },
+   "bss": {
+    "seconds": 22
+   },
+   "num_circuits": null
+  },
+  "execution_spans": "ExecutionSpans([DoubleSliceSpan(<start='2026-12-11 19:59:59', stop='2026-12-11 20:00:13', size=333400>), DoubleSliceSpan(<start='2026-12-11 20:00:19', stop='2026-12-11 20:00:27', size=166700>)])",
+  "usage_final_s": 22
+ },
+ {
+  "job": 1,
+  "job_id": "dce5bn7amn1s73ar2480",
+  "submitted_at": "2026-12-11T19:58:15+00:00",
+  "n_circuits": 150,
+  "first_circuit": 150,
+  "shots": 3334,
+  "estimate_s": 31.957960464000035,
+  "usage_s": 21,
+  "status": "DONE",
+  "metrics": {
+   "timestamps": {
+    "created": "2026-12-11T19:58:20.549978Z",
+    "finished": "2026-12-11T20:01:19.605335Z",
+    "running": "2026-12-11T19:58:42.090198Z"
+   },
+   "usage": {
+    "quantum_seconds": 21,
+    "seconds": 21,
+    "status": "complete"
+   },
+   "bss": {
+    "seconds": 21
+   },
+   "num_circuits": null
+  },
+  "execution_spans": "ExecutionSpans([DoubleSliceSpan(<start='2026-12-11 20:00:54', stop='2026-12-11 20:01:07', size=333400>), DoubleSliceSpan(<start='2026-12-11 20:01:07', stop='2026-12-11 20:01:15', size=166700>)])",
+  "usage_final_s": 21
+ }
+]

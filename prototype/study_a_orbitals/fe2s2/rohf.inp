@@ -1,0 +1,28 @@
+* Fe2S2 [Fe2S2(SCH3)4]2-, high-spin ROHF (S = 5): the RASSCF of CAS(10e,10o) with S = 5 is a single CSF, so its
+* orbitals are ROHF orbitals; the ten singly occupied Fe 3d orbitals are the active space. Start: Fe2S2.SortOrb.
+&GATEWAY
+coord
+geometry_Fe2S2.xyz
+basis
+FE.ANO-RCC-VDZ, ANO-RCC-MB
+group
+nosym
+
+&SEWARD
+
+>>> COPY $CurrDir/Fe2S2.SortOrb INPORB
+
+&RASSCF
+LumOrb
+NACTEL
+10 0 0
+Inactive
+88
+Ras2
+10
+Symmetry
+1
+Spin
+11
+ITERation
+200 100

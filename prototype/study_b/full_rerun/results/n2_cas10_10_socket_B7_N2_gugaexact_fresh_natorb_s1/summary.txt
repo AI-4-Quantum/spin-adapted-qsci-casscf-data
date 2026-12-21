@@ -1,0 +1,7 @@
+run n2_cas10_10_socket_B7_N2_gugaexact_fresh_natorb_s1 socket --solver sqd-csf --sampler guga-exact --natural-orbitals --shots 1000 --seed 1
+final energy -109.08529069
+convergence No convergence 200
+rasscf iterations 200
+solver calls 201
+wall seconds 288
+final subspace 20 configurations / 29 CSFs

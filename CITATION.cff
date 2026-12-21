@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use these data, please cite the paper and the data set."
+title: "Data for \"Spin-adapted quantum-selected configuration interaction in complete active space self-consistent field calculations\""
+type: dataset
+authors:
+  - family-names: Brunander
+    given-names: Hampus
+  - family-names: Ricci
+    given-names: Emanuele
+  - family-names: Dobrautz
+    given-names: Werner
+    orcid: "https://orcid.org/0000-0001-6479-1874"
+    affiliation: "Center for Advanced Systems Understanding (CASUS), Helmholtz-Zentrum Dresden-Rossendorf (HZDR)"
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "Spin-adapted quantum-selected configuration interaction in complete active space self-consistent field calculations"
+  authors:
+    - family-names: Brunander
+      given-names: Hampus
+    - family-names: Ricci
+      given-names: Emanuele
+    - family-names: Dobrautz
+      given-names: Werner
+      orcid: "https://orcid.org/0000-0001-6479-1874"
+  status: submitted
+  year: 2026

@@ -1,0 +1,9 @@
+{
+ "fcidump": "prototype/study_c/fcidump/n2_cas10_18/n2.FciDmp",
+ "e_min": -30.746201421964003,
+ "e_max": -10.916563452347264,
+ "dt": 0.15842914824785945,
+ "lanczos_steps": 38,
+ "seconds": 6471.7,
+ "note": "dt.py stopped at this step (E_max still rising by 1.0e-04 relative per step; dt changes by well under 0.1 %)"
+}

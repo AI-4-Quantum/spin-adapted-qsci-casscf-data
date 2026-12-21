@@ -1,0 +1,19 @@
+&GATEWAY
+ Coord
+ 2
+
+ N 0.0 0.0 -0.6
+ N 0.0 0.0  0.6
+ Basis = cc-pVDZ
+ Group = full
+&SEWARD
+&SCF
+&RASSCF
+ nActEl = 10 0 0
+ Inactive = 1 0 0 0 1 0 0 0
+ Ras2 = 5 3 3 1 4 2 2 0
+ Spin = 1
+ Symmetry = 1
+ ITERation = 200 100
+@EXTRA@
+@SOLVER@

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+# figures and tables written by the scripts
+*.pdf
+*.png
+notes/paper/overleaf/apl/*.tex
+prototype/study_a_orbitals/drafts/*.tex
+prototype/study_b/table_loops_draft.tex

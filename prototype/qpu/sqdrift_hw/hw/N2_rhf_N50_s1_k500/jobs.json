@@ -1,0 +1,142 @@
+[
+ {
+  "job": 0,
+  "job_id": "dchfu3u3bgfs73dm3af0",
+  "submitted_at": "2026-12-16T21:13:46+00:00",
+  "n_circuits": 300,
+  "first_circuit": 0,
+  "shots": 667,
+  "estimate_s": 14.259357240000007,
+  "usage_s": 9,
+  "status": "DONE",
+  "metrics": {
+   "timestamps": {
+    "created": "2026-12-16T21:13:52.075345Z",
+    "finished": "2026-12-16T21:24:57.769021Z",
+    "running": "2026-12-16T21:16:06.213783Z"
+   },
+   "usage": {
+    "quantum_seconds": 9,
+    "seconds": 9,
+    "status": "complete"
+   },
+   "bss": {
+    "seconds": 9
+   },
+   "num_circuits": null
+  },
+  "execution_spans": "ExecutionSpans([DoubleSliceSpan(<start='2026-12-16 21:24:45', stop='2026-12-16 21:24:48', size=66700>), DoubleSliceSpan(<start='2026-12-16 21:24:48', stop='2026-12-16 21:24:51', size=66700>), DoubleSliceSpan(<start='2026-12-16 21:24:51', stop='2026-12-16 21:24:54', size=66700>)])"
+ },
+ {
+  "job": 1,
+  "job_id": "dchfu59kg2os73ei2u50",
+  "submitted_at": "2026-12-16T21:13:52+00:00",
+  "n_circuits": 300,
+  "first_circuit": 300,
+  "shots": 667,
+  "estimate_s": 14.212355084000011,
+  "usage_s": 9,
+  "status": "DONE",
+  "metrics": {
+   "timestamps": {
+    "created": "2026-12-16T21:13:58.068565Z",
+    "finished": "2026-12-16T21:25:07.095058Z",
+    "running": "2026-12-16T21:20:49.016168Z"
+   },
+   "usage": {
+    "quantum_seconds": 9,
+    "seconds": 9,
+    "status": "complete"
+   },
+   "bss": {
+    "seconds": 9
+   },
+   "num_circuits": null
+  },
+  "execution_spans": "ExecutionSpans([DoubleSliceSpan(<start='2026-12-16 21:24:54', stop='2026-12-16 21:24:58', size=66700>), DoubleSliceSpan(<start='2026-12-16 21:24:58', stop='2026-12-16 21:25:01', size=66700>), DoubleSliceSpan(<start='2026-12-16 21:25:01', stop='2026-12-16 21:25:04', size=66700>)])"
+ },
+ {
+  "job": 2,
+  "job_id": "dchfu7cs3rfc73b82q70",
+  "submitted_at": "2026-12-16T21:13:59+00:00",
+  "n_circuits": 300,
+  "first_circuit": 600,
+  "shots": 667,
+  "estimate_s": 14.051165196000007,
+  "usage_s": 9,
+  "status": "DONE",
+  "metrics": {
+   "timestamps": {
+    "created": "2026-12-16T21:14:05.221937Z",
+    "finished": "2026-12-16T21:25:16.445339Z",
+    "running": "2026-12-16T21:21:48.946344Z"
+   },
+   "usage": {
+    "quantum_seconds": 9,
+    "seconds": 9,
+    "status": "complete"
+   },
+   "bss": {
+    "seconds": 9
+   },
+   "num_circuits": null
+  },
+  "execution_spans": "ExecutionSpans([DoubleSliceSpan(<start='2026-12-16 21:25:04', stop='2026-12-16 21:25:07', size=66700>), DoubleSliceSpan(<start='2026-12-16 21:25:07', stop='2026-12-16 21:25:10', size=66700>), DoubleSliceSpan(<start='2026-12-16 21:25:10', stop='2026-12-16 21:25:13', size=66700>)])"
+ },
+ {
+  "job": 3,
+  "job_id": "dchfu8pkg2os73ei2ub0",
+  "submitted_at": "2026-12-16T21:14:06+00:00",
+  "n_circuits": 300,
+  "first_circuit": 900,
+  "shots": 667,
+  "estimate_s": 14.45192814400001,
+  "usage_s": 0,
+  "status": "DONE",
+  "metrics": {
+   "timestamps": {
+    "created": "2026-12-16T21:14:12.052139Z",
+    "finished": "2026-12-16T21:25:26.230656Z",
+    "running": "2026-12-16T21:23:01.158536Z"
+   },
+   "usage": {
+    "quantum_seconds": 0,
+    "seconds": 0,
+    "status": "pending"
+   },
+   "bss": {
+    "seconds": 8
+   },
+   "num_circuits": null
+  },
+  "execution_spans": "ExecutionSpans([DoubleSliceSpan(<start='2026-12-16 21:25:13', stop='2026-12-16 21:25:16', size=66700>), DoubleSliceSpan(<start='2026-12-16 21:25:16', stop='2026-12-16 21:25:19', size=68034>), DoubleSliceSpan(<start='2026-12-16 21:25:20', stop='2026-12-16 21:25:23', size=65366>)])"
+ },
+ {
+  "job": 4,
+  "job_id": "dchfuahkg2os73ei2ucg",
+  "submitted_at": "2026-12-16T21:14:12+00:00",
+  "n_circuits": 300,
+  "first_circuit": 1200,
+  "shots": 667,
+  "estimate_s": 13.985382988000007,
+  "usage_s": 9,
+  "status": "DONE",
+  "metrics": {
+   "timestamps": {
+    "created": "2026-12-16T21:14:18.601851Z",
+    "finished": "2026-12-16T21:25:36.360528Z",
+    "running": "2026-12-16T21:23:09.914323Z"
+   },
+   "usage": {
+    "quantum_seconds": 9,
+    "seconds": 9,
+    "status": "complete"
+   },
+   "bss": {
+    "seconds": 9
+   },
+   "num_circuits": null
+  },
+  "execution_spans": "ExecutionSpans([DoubleSliceSpan(<start='2026-12-16 21:25:23', stop='2026-12-16 21:25:26', size=66700>), DoubleSliceSpan(<start='2026-12-16 21:25:26', stop='2026-12-16 21:25:29', size=66700>), DoubleSliceSpan(<start='2026-12-16 21:25:29', stop='2026-12-16 21:25:32', size=66700>)])"
+ }
+]

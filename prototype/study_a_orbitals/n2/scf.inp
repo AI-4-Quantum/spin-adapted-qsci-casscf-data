@@ -1,0 +1,11 @@
+* N2 R = 1.2 A, cc-pVDZ, D2h: canonical RHF orbitals (start of the fixed-orbital study in RHF orbitals, 2026-11-28)
+&GATEWAY
+ Coord
+ 2
+
+ N 0.0 0.0 -0.6
+ N 0.0 0.0  0.6
+ Basis = cc-pVDZ
+ Group = full
+&SEWARD
+&SCF

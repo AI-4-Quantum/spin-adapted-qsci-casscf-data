@@ -1,0 +1,7 @@
+run fe2s2_cas10_10_socket_B4_Fe2S2keep_gugaexact_s0 socket --solver sqd-csf --accumulate --sampler guga-exact --shots 1000 --seed 0
+final energy -5092.73380440
+convergence Convergence 42
+rasscf iterations 42
+solver calls 43
+wall seconds 1378
+final subspace 119 configurations / 1115 CSFs

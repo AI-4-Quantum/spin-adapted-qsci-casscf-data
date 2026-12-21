@@ -1,0 +1,94 @@
+{
+ "label": "Fe2S2_22_split_N50_s0_k500",
+ "system": "Fe2S2_22_split",
+ "circuits": 1500,
+ "shots": 1000500,
+ "shots_per_circuit": 667,
+ "valid": 0.1889055472263868,
+ "F_measured": 0.18528636556592915,
+ "F_predicted": 0.23184912734259608,
+ "esp_mean": 0.5106225395809177,
+ "e_ref": -5092.7439945058295,
+ "scan": [
+  {
+   "shots_per_circuit": 1,
+   "shots": 1500,
+   "err": 0.025741663094777323,
+   "n_csf": 2931,
+   "n_conf": 118,
+   "valid": 0.232
+  },
+  {
+   "shots_per_circuit": 2,
+   "shots": 3000,
+   "err": 0.021795753340484225,
+   "n_csf": 5006,
+   "n_conf": 203,
+   "valid": 0.233
+  },
+  {
+   "shots_per_circuit": 5,
+   "shots": 7500,
+   "err": 0.013049281723397144,
+   "n_csf": 10725,
+   "n_conf": 466,
+   "valid": 0.23853333333333335
+  },
+  {
+   "shots_per_circuit": 10,
+   "shots": 15000,
+   "err": 0.01062778099822026,
+   "n_csf": 17915,
+   "n_conf": 824,
+   "valid": 0.23973333333333333
+  },
+  {
+   "shots_per_circuit": 20,
+   "shots": 30000,
+   "err": 0.008265591039162246,
+   "n_csf": 29751,
+   "n_conf": 1432,
+   "valid": 0.2386
+  },
+  {
+   "shots_per_circuit": 50,
+   "shots": 75000,
+   "err": 0.005737607816627133,
+   "n_csf": 59431,
+   "n_conf": 3077,
+   "valid": 0.24164
+  },
+  {
+   "shots_per_circuit": 100,
+   "shots": 150000,
+   "err": 0.003711698100232752,
+   "n_csf": 96240,
+   "n_conf": 5330,
+   "valid": 0.23995333333333332
+  },
+  {
+   "shots_per_circuit": 200,
+   "shots": 300000,
+   "err": 0.0024638483664602973,
+   "n_csf": 151809,
+   "n_conf": 9014,
+   "valid": 0.24001666666666666
+  },
+  {
+   "shots_per_circuit": 500,
+   "shots": 750000,
+   "err": 0.0012741523314616643,
+   "n_csf": 263465,
+   "n_conf": 17189,
+   "valid": 0.23968
+  },
+  {
+   "shots_per_circuit": 667,
+   "shots": 1000500,
+   "err": 0.0009522767359158024,
+   "n_csf": 312565,
+   "n_conf": 21040,
+   "valid": 0.2403168415792104
+  }
+ ]
+}

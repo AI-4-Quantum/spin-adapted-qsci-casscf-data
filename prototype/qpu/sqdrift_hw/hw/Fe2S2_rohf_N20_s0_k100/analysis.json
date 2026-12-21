@@ -1,0 +1,110 @@
+{
+ "label": "Fe2S2_rohf_N20_s0_k100",
+ "system": "Fe2S2_rohf",
+ "circuits": 300,
+ "shots": 1000200,
+ "shots_per_circuit": 3334,
+ "valid": 0.18481903619276144,
+ "F_measured": 0.13226729182725833,
+ "F_predicted": 0.12426845416811173,
+ "esp_mean": 0.47711629917247717,
+ "e_ref": -5092.730965044865,
+ "scan": [
+  {
+   "shots_per_circuit": 1,
+   "shots": 300,
+   "err": 0.48810625765054283,
+   "n_csf": 419,
+   "n_conf": 83,
+   "valid": 0.3
+  },
+  {
+   "shots_per_circuit": 2,
+   "shots": 600,
+   "err": 0.41685848585984786,
+   "n_csf": 733,
+   "n_conf": 158,
+   "valid": 0.28
+  },
+  {
+   "shots_per_circuit": 5,
+   "shots": 1500,
+   "err": 0.36477941698194627,
+   "n_csf": 1473,
+   "n_conf": 333,
+   "valid": 0.25666666666666665
+  },
+  {
+   "shots_per_circuit": 10,
+   "shots": 3000,
+   "err": 0.3172088541368794,
+   "n_csf": 2638,
+   "n_conf": 645,
+   "valid": 0.2713333333333333
+  },
+  {
+   "shots_per_circuit": 20,
+   "shots": 6000,
+   "err": 0.24765578010556055,
+   "n_csf": 4327,
+   "n_conf": 1134,
+   "valid": 0.2748333333333333
+  },
+  {
+   "shots_per_circuit": 50,
+   "shots": 15000,
+   "err": 0.13718750146654202,
+   "n_csf": 7540,
+   "n_conf": 2212,
+   "valid": 0.27726666666666666
+  },
+  {
+   "shots_per_circuit": 100,
+   "shots": 30000,
+   "err": 0.07927909505087882,
+   "n_csf": 10331,
+   "n_conf": 3353,
+   "valid": 0.27616666666666667
+  },
+  {
+   "shots_per_circuit": 200,
+   "shots": 60000,
+   "err": 0.0345940097440689,
+   "n_csf": 13155,
+   "n_conf": 4684,
+   "valid": 0.279
+  },
+  {
+   "shots_per_circuit": 500,
+   "shots": 150000,
+   "err": 0.005440575602733588,
+   "n_csf": 16116,
+   "n_conf": 6367,
+   "valid": 0.2771266666666667
+  },
+  {
+   "shots_per_circuit": 1000,
+   "shots": 300000,
+   "err": 0.002511372583285265,
+   "n_csf": 17662,
+   "n_conf": 7439,
+   "valid": 0.27762
+  },
+  {
+   "shots_per_circuit": 2000,
+   "shots": 600000,
+   "err": 0.0004692608008554089,
+   "n_csf": 18624,
+   "n_conf": 8204,
+   "valid": 0.27872
+  },
+  {
+   "shots_per_circuit": 3334,
+   "shots": 1000200,
+   "err": 0.00023083440191840054,
+   "n_csf": 19016,
+   "n_conf": 8569,
+   "valid": 0.27916816636672664
+  }
+ ]
+}

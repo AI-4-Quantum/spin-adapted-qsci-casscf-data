@@ -1,0 +1,86 @@
+[
+ {
+  "name": "B3_N2C1SA4mr7_skqd_natorb_s0",
+  "set": "B3",
+  "input": "n2c1",
+  "est_min": 180,
+  "cmd": [
+   "cluster/agent_kit/scripts/run_case.sh",
+   "prototype/sa/c1/n2_c1_cas10_10.inp",
+   "socket",
+   "--solver",
+   "sqd-csf",
+   "--accumulate",
+   "--sampler",
+   "skqd",
+   "--skqd-krylov-dim",
+   "10",
+   "--skqd-reference",
+   "11111000001111100000,11111000001101110000,11111000001101101000,11111000001110110000,11111000001110101000,11111000001111010000,11111000001111001000",
+   "--natural-orbitals",
+   "--shots",
+   "1000",
+   "--seed",
+   "0"
+  ],
+  "env": {
+   "OMQ_RASSCF_EXTRA": "CIRoot\\n 4 4 1\\nNOQUne"
+  }
+ },
+ {
+  "name": "B3_N2C1SA4mr7_skqd_natorb_s1",
+  "set": "B3",
+  "input": "n2c1",
+  "est_min": 180,
+  "cmd": [
+   "cluster/agent_kit/scripts/run_case.sh",
+   "prototype/sa/c1/n2_c1_cas10_10.inp",
+   "socket",
+   "--solver",
+   "sqd-csf",
+   "--accumulate",
+   "--sampler",
+   "skqd",
+   "--skqd-krylov-dim",
+   "10",
+   "--skqd-reference",
+   "11111000001111100000,11111000001101110000,11111000001101101000,11111000001110110000,11111000001110101000,11111000001111010000,11111000001111001000",
+   "--natural-orbitals",
+   "--shots",
+   "1000",
+   "--seed",
+   "1"
+  ],
+  "env": {
+   "OMQ_RASSCF_EXTRA": "CIRoot\\n 4 4 1\\nNOQUne"
+  }
+ },
+ {
+  "name": "B3_N2C1SA4mr7_skqd_natorb_s2",
+  "set": "B3",
+  "input": "n2c1",
+  "est_min": 180,
+  "cmd": [
+   "cluster/agent_kit/scripts/run_case.sh",
+   "prototype/sa/c1/n2_c1_cas10_10.inp",
+   "socket",
+   "--solver",
+   "sqd-csf",
+   "--accumulate",
+   "--sampler",
+   "skqd",
+   "--skqd-krylov-dim",
+   "10",
+   "--skqd-reference",
+   "11111000001111100000,11111000001101110000,11111000001101101000,11111000001110110000,11111000001110101000,11111000001111010000,11111000001111001000",
+   "--natural-orbitals",
+   "--shots",
+   "1000",
+   "--seed",
+   "2"
+  ],
+  "env": {
+   "OMQ_RASSCF_EXTRA": "CIRoot\\n 4 4 1\\nNOQUne"
+  }
+ }
+]

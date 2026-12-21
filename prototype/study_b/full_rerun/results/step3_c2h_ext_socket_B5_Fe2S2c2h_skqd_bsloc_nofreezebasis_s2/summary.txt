@@ -1,0 +1,7 @@
+run step3_c2h_ext_socket_B5_Fe2S2c2h_skqd_bsloc_nofreezebasis_s2 socket --solver sqd-csf --accumulate --sampler skqd --skqd-krylov-dim 10 --skqd-reference bs-localized --natural-orbitals --no-freeze-basis --freeze-tol 2e-6 --freeze-after 3 --shots 1000 --seed 2
+final energy -5092.73440921
+convergence Convergence 65
+rasscf iterations 65
+solver calls 66
+wall seconds 698
+final subspace 413 configurations / 739 CSFs

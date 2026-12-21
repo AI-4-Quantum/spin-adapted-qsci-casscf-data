@@ -1,0 +1,203 @@
+[
+ {
+  "name": "B7_N2_gugaexact_given_s0",
+  "set": "B7",
+  "input": "n2",
+  "est_min": 30,
+  "cmd": [
+   "cluster/agent_kit/scripts/run_case.sh",
+   "cluster/agent_kit/inputs/n2_cas10_10.inp",
+   "socket",
+   "--solver",
+   "sqd-csf",
+   "--accumulate",
+   "--sampler",
+   "guga-exact",
+   "--shots",
+   "1000",
+   "--seed",
+   "0"
+  ]
+ },
+ {
+  "name": "B7_N2_gugaexact_fresh_given_s0",
+  "set": "B7",
+  "input": "n2",
+  "est_min": 60,
+  "cmd": [
+   "cluster/agent_kit/scripts/run_case.sh",
+   "cluster/agent_kit/inputs/n2_cas10_10.inp",
+   "socket",
+   "--solver",
+   "sqd-csf",
+   "--sampler",
+   "guga-exact",
+   "--shots",
+   "1000",
+   "--seed",
+   "0"
+  ]
+ },
+ {
+  "name": "B4_N2_sqdrift_given_s0",
+  "set": "B4",
+  "input": "n2",
+  "est_min": 60.0,
+  "cmd": [
+   "cluster/agent_kit/scripts/run_case.sh",
+   "cluster/agent_kit/inputs/n2_cas10_10.inp",
+   "socket",
+   "--solver",
+   "sqd-csf",
+   "--accumulate",
+   "--sampler",
+   "sqdrift",
+   "--shots",
+   "1000",
+   "--seed",
+   "0",
+   "--sqdrift-groups",
+   "50",
+   "--sqdrift-k",
+   "3",
+   "--sqdrift-randomizations",
+   "100",
+   "--sqdrift-no-filter",
+   "--sqdrift-keep-diagonal"
+  ]
+ },
+ {
+  "name": "B7_N2_gugaexact_given_s1",
+  "set": "B7",
+  "input": "n2",
+  "est_min": 30,
+  "cmd": [
+   "cluster/agent_kit/scripts/run_case.sh",
+   "cluster/agent_kit/inputs/n2_cas10_10.inp",
+   "socket",
+   "--solver",
+   "sqd-csf",
+   "--accumulate",
+   "--sampler",
+   "guga-exact",
+   "--shots",
+   "1000",
+   "--seed",
+   "1"
+  ]
+ },
+ {
+  "name": "B7_N2_gugaexact_fresh_given_s1",
+  "set": "B7",
+  "input": "n2",
+  "est_min": 60,
+  "cmd": [
+   "cluster/agent_kit/scripts/run_case.sh",
+   "cluster/agent_kit/inputs/n2_cas10_10.inp",
+   "socket",
+   "--solver",
+   "sqd-csf",
+   "--sampler",
+   "guga-exact",
+   "--shots",
+   "1000",
+   "--seed",
+   "1"
+  ]
+ },
+ {
+  "name": "B4_N2_sqdrift_given_s1",
+  "set": "B4",
+  "input": "n2",
+  "est_min": 60.0,
+  "cmd": [
+   "cluster/agent_kit/scripts/run_case.sh",
+   "cluster/agent_kit/inputs/n2_cas10_10.inp",
+   "socket",
+   "--solver",
+   "sqd-csf",
+   "--accumulate",
+   "--sampler",
+   "sqdrift",
+   "--shots",
+   "1000",
+   "--seed",
+   "1",
+   "--sqdrift-groups",
+   "50",
+   "--sqdrift-k",
+   "3",
+   "--sqdrift-randomizations",
+   "100",
+   "--sqdrift-no-filter",
+   "--sqdrift-keep-diagonal"
+  ]
+ },
+ {
+  "name": "B7_N2_gugaexact_given_s2",
+  "set": "B7",
+  "input": "n2",
+  "est_min": 30,
+  "cmd": [
+   "cluster/agent_kit/scripts/run_case.sh",
+   "cluster/agent_kit/inputs/n2_cas10_10.inp",
+   "socket",
+   "--solver",
+   "sqd-csf",
+   "--accumulate",
+   "--sampler",
+   "guga-exact",
+   "--shots",
+   "1000",
+   "--seed",
+   "2"
+  ]
+ },
+ {
+  "name": "B7_N2_gugaexact_fresh_given_s2",
+  "set": "B7",
+  "input": "n2",
+  "est_min": 60,
+  "cmd": [
+   "cluster/agent_kit/scripts/run_case.sh",
+   "cluster/agent_kit/inputs/n2_cas10_10.inp",
+   "socket",
+   "--solver",
+   "sqd-csf",
+   "--sampler",
+   "guga-exact",
+   "--shots",
+   "1000",
+   "--seed",
+   "2"
+  ]
+ },
+ {
+  "name": "B4_N2_sqdrift_given_s2",
+  "set": "B4",
+  "input": "n2",
+  "est_min": 60.0,
+  "cmd": [
+   "cluster/agent_kit/scripts/run_case.sh",
+   "cluster/agent_kit/inputs/n2_cas10_10.inp",
+   "socket",
+   "--solver",
+   "sqd-csf",
+   "--accumulate",
+   "--sampler",
+   "sqdrift",
+   "--shots",
+   "1000",
+   "--seed",
+   "2",
+   "--sqdrift-groups",
+   "50",
+   "--sqdrift-k",
+   "3",
+   "--sqdrift-randomizations",
+   "100",
+   "--sqdrift-no-filter",
+   "--sqdrift-keep-diagonal"
+  ]
+ }
+]

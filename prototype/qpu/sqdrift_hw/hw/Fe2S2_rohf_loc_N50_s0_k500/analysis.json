@@ -1,0 +1,46 @@
+{
+ "label": "Fe2S2_rohf_loc_N50_s0_k500",
+ "system": "Fe2S2_rohf_loc",
+ "circuits": 1500,
+ "shots": 10500,
+ "shots_per_circuit": 7,
+ "valid": 0.7398095238095238,
+ "F_measured": 0.7230359925346526,
+ "F_predicted": 0.7445152878560348,
+ "esp_mean": 0.8551886624811686,
+ "e_ref": -5092.730965044867,
+ "scan": [
+  {
+   "shots_per_circuit": 1,
+   "shots": 1500,
+   "err": 0.0007873135509726126,
+   "n_csf": 938,
+   "n_conf": 101,
+   "valid": 0.7393333333333333
+  },
+  {
+   "shots_per_circuit": 2,
+   "shots": 3000,
+   "err": 0.00038319006034726044,
+   "n_csf": 1387,
+   "n_conf": 170,
+   "valid": 0.755
+  },
+  {
+   "shots_per_circuit": 5,
+   "shots": 7500,
+   "err": 0.0002589517889646231,
+   "n_csf": 1983,
+   "n_conf": 263,
+   "valid": 0.7494666666666666
+  },
+  {
+   "shots_per_circuit": 7,
+   "shots": 10500,
+   "err": 0.0002519812569516944,
+   "n_csf": 2193,
+   "n_conf": 302,
+   "valid": 0.7531428571428571
+  }
+ ]
+}

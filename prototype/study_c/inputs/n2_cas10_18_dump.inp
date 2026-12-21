@@ -1,0 +1,24 @@
+* Study C (2026-11-06): N2 cc-pVDZ, R = 1.2 A, D2h, active space from the RHF orbital energies (cluster/inputs);
+* one RASSCF call through the external-NECI path only to write the FCIDUMP in the SCF orbitals (Werner: SCF orbitals for now).
+&GATEWAY
+ Coord
+ 2
+
+ N 0.0 0.0 -0.6
+ N 0.0 0.0  0.6
+ Basis = cc-pVDZ
+ Group = full
+&SEWARD
+&SCF
+&RASSCF
+ nActEl = 10 0 0
+ Inactive = 1 0 0 0 1 0 0 0
+ Ras2 = 4 3 3 0 4 2 2 0
+ Spin = 1
+ Symmetry = 1
+ ITERation = 1 100
+NECI
+TOTAlwalkers
+ 1000
+RDMLinspace
+ 2000 10 100

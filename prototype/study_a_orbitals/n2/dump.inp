@@ -1,0 +1,24 @@
+* Study A redo (2026-11-28): N2 cc-pVDZ, R = 1.2 A, D2h, CAS(10e,10o) in canonical RHF orbitals: occupied
+* active by irrep counts as in the old CAS (ag 3, b3u 1, b2u 1, b1u 3, b2g 1, b3g 1), chosen by RHF orbital energy; FCIDUMP only.
+&GATEWAY
+ Coord
+ 2
+
+ N 0.0 0.0 -0.6
+ N 0.0 0.0  0.6
+ Basis = cc-pVDZ
+ Group = full
+&SEWARD
+&SCF
+&RASSCF
+ nActEl = 10 0 0
+ Inactive = 1 0 0 0 1 0 0 0
+ Ras2 = 3 1 1 0 3 1 1 0
+ Spin = 1
+ Symmetry = 1
+ ITERation = 1 100
+NECI
+TOTAlwalkers
+ 1000
+RDMLinspace
+ 2000 10 100

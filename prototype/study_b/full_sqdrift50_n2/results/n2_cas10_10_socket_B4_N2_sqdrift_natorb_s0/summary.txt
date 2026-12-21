@@ -1,0 +1,7 @@
+run n2_cas10_10_socket_B4_N2_sqdrift_natorb_s0 socket --solver sqd-csf --accumulate --sampler sqdrift --natural-orbitals --shots 1000 --seed 0 --sqdrift-groups 50 --sqdrift-k 3 --sqdrift-randomizations 100 --sqdrift-no-filter --sqdrift-keep-diagonal
+final energy -109.11905673
+convergence Convergence 59
+rasscf iterations 59
+solver calls 60
+wall seconds 42622
+final subspace 927 configurations / 2085 CSFs

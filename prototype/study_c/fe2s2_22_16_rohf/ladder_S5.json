@@ -1,0 +1,14 @@
+{
+ "fcidump": "prototype/study_c/fe2s2_22_16_rohf/can.FciDmp",
+ "norb": 16,
+ "nelec": [
+  16,
+  6
+ ],
+ "S": 5,
+ "irrep": 0,
+ "energy": -5092.731480300012,
+ "n_determinants": 8008,
+ "seconds": 1.9471185207366943,
+ "peak_rss_gb": 0.14202880859375
+}

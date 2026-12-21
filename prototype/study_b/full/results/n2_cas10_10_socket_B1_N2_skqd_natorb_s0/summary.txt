@@ -1,0 +1,7 @@
+run n2_cas10_10_socket_B1_N2_skqd_natorb_s0 socket --solver sqd-csf --accumulate --sampler skqd --skqd-krylov-dim 10 --natural-orbitals --shots 1000 --seed 0
+final energy -109.11872359
+convergence Convergence 102
+rasscf iterations 102
+solver calls 103
+wall seconds 1581
+final subspace 401 configurations / 904 CSFs

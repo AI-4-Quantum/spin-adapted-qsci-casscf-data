@@ -1,0 +1,7 @@
+run n2_cas10_10_socket_B7_N2_gugaexact_fresh_given_s1 socket --solver sqd-csf --sampler guga-exact --shots 1000 --seed 1
+final energy -109.07964230
+convergence No convergence 200
+rasscf iterations 200
+solver calls 201
+wall seconds 430
+final subspace 26 configurations / 55 CSFs

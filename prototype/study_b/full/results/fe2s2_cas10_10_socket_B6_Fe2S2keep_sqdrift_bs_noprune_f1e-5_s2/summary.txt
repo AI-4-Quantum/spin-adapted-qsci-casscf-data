@@ -1,0 +1,7 @@
+run fe2s2_cas10_10_socket_B6_Fe2S2keep_sqdrift_bs_noprune_f1e-5_s2 socket --solver sqd-csf --accumulate --sampler sqdrift --sqdrift-reference 11111000000000011111 --freeze-tol 1e-5 --freeze-after 3 --shots 1000 --seed 2
+final energy -5092.73438898
+convergence Convergence 21
+rasscf iterations 21
+solver calls 22
+wall seconds 761
+final subspace 1533 configurations / 6434 CSFs

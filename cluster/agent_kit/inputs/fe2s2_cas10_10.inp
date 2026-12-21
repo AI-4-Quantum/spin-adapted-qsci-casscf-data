@@ -1,0 +1,29 @@
+&GATEWAY
+coord
+geometry_Fe2S2.xyz
+basis
+FE.ANO-RCC-VDZ, ANO-RCC-MB
+group
+nosym
+
+&SEWARD
+
+>>> COPY $CurrDir/Fe2S2.SortOrb INPORB
+
+&RASSCF
+LumOrb
+NACTEL
+10 0 0
+Inactive
+88
+Ras2
+10
+Symmetry
+1
+Spin
+ 1
+ITERation
+200 100
+KEEPactive
+@EXTRA@
+@SOLVER@

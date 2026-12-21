@@ -1,0 +1,51 @@
+{
+  "title": "Data for \"Spin-adapted quantum-selected configuration interaction in complete active space self-consistent field calculations\"",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "Brunander, Hampus",
+      "affiliation": "Center for Advanced Systems Understanding (CASUS); Helmholtz-Zentrum Dresden-Rossendorf (HZDR); Technical University Dresden"
+    },
+    {
+      "name": "Ricci, Emanuele",
+      "affiliation": "Technical University Dresden; Center for Scalable Data Analytics and Artificial Intelligence (ScaDS.AI) Dresden/Leipzig"
+    },
+    {
+      "name": "Dobrautz, Werner",
+      "orcid": "0000-0001-6479-1874",
+      "affiliation": "Center for Advanced Systems Understanding (CASUS); Helmholtz-Zentrum Dresden-Rossendorf (HZDR); Technical University Dresden; Center for Scalable Data Analytics and Artificial Intelligence (ScaDS.AI) Dresden/Leipzig"
+    }
+  ],
+  "description": "Inputs (geometries, OpenMolcas inputs, orbitals, FCIDUMPs), processed results and scripts behind the figures and tables of the main text of the paper, and two tables of its supplementary material. All data figures and both tables can be regenerated from these files.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "CASSCF",
+    "quantum-selected configuration interaction",
+    "spin adaptation",
+    "configuration state functions",
+    "SKQD",
+    "SqDRIFT",
+    "OpenMolcas"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25467500",
+      "relation": "isCompiledBy",
+      "scheme": "doi",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.25467502",
+      "relation": "isCompiledBy",
+      "scheme": "doi",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.25467506",
+      "relation": "isCompiledBy",
+      "scheme": "doi",
+      "resource_type": "software"
+    }
+  ],
+  "version": "1.0.0"
+}
