@@ -4,9 +4,7 @@
 #             A's csf_prod curve: N2 CAS(10,18) exact, SKQD and SqDRIFT samples, seeds 0-2, up to 1 M CSFs (product
 #             solved again up to 2 M determinants); Fe2S2 (22,16) all nine sample sets, seed 0, up to 500 000 CSFs
 #             (the C1 split basis needs ~75 kB per CSF in the GUGA solve), product counted only. 12 scans, 3 at a time
-#   large     3 M and 10 M shots: Fe2S2 exact and SKQD in the NO and occupation-split basis (seeds 0-2, CSF only);
-#             N2 CAS(10,20) exact (seeds 0-9, product up to 4 M as for CAS(10,18)), and its SKQD samples once the
-#             Krylov states of run_round2.sh n2_20_skqd are complete
+#   large     3 M and 10 M shots: Fe2S2 exact and SKQD in the NO and occupation-split basis (seeds 0-2, CSF only)
 set -u
 R=$(cd "$(dirname "$0")/../.." && pwd)  # repository root
 P=$R/prototype/study_c
@@ -58,15 +56,6 @@ large)
         run C_Fe2S2_${b}_skqd_large $PY $P/scan_c.py $FD/$b.FciDmp Fe2S2_22_16_$b C_Fe2S2_${b}_skqd_large.jsonl \
             --ref $SHM/fe2s2_final/ref --samplers skqd --skqd-states $KF $r --seeds 0,1,2 --shots $L --product-cap 0 &
     done
-    F=$P/fcidump/n2_cas10_20/n2.FciDmp; K=$SHM/krylov/n2_cas10_20_rhf
-    run C_N2_cas10_20_exact_large $PY $P/scan_c.py $F N2_cas10_20 C_N2_cas10_20_exact_large.jsonl \
-        --ref $SHM/ref/n2_cas10_20 --samplers exact --seeds 0,1,2,3,4,5,6,7,8,9 --shots $L --product-cap 4000000 &
-    (   # SKQD once the Krylov states are complete
-        while pgrep -u $(id -u) -f "krylov_c.py .*$K" > /dev/null; do sleep 120; done
-        [ -s $K/k15.npy ] || { echo "N2 CAS(10,20) Krylov states incomplete" > C_N2_cas10_20_skqd_large.out; exit 1; }
-        run C_N2_cas10_20_skqd_large $PY $P/scan_c.py $F N2_cas10_20 C_N2_cas10_20_skqd_large.jsonl \
-            --ref $SHM/ref/n2_cas10_20 --samplers skqd --skqd-states $K --seeds 0,1,2,3,4,5,6,7,8,9 --shots $L \
-            --product-cap 4000000 ) &
     wait ;;
 *) echo "unknown part $1"; exit 1 ;;
 esac

@@ -35,7 +35,7 @@ unchanged. The table below maps them to the paper.
 | `cluster/agent_kit/studies/` | `scan.py`: sampling and subspace diagonalization of the CAS(10e,10o) CASCI comparisons; FCIDUMPs in the orbitals of conventional CASSCF | Secs. III A, III D |
 | `prototype/study_a_orbitals/` | CAS(10e,10o) orbitals and FCIDUMPs (N₂ RHF, Fe₂S₂ ROHF and localized ROHF), task lists and results of the CASCI scans, spin ladder | Secs. III A, III B, III D |
 | `prototype/study_a/` | task runner (`run_tasks.py`), plot style, SqDRIFT ladder runs | Sec. III D |
-| `prototype/study_c/` | larger active spaces: N₂ CAS(10e,18o) and CAS(10e,20o), Fe₂S₂ CAS(22e,16o) in canonical and split-localized ROHF orbitals; FCIDUMPs, reference energies, scan scripts and results | Sec. III A |
+| `prototype/study_c/` | larger active spaces: N₂ CAS(10e,18o), Fe₂S₂ CAS(22e,16o) in canonical and split-localized ROHF orbitals; FCIDUMPs, reference energies, scan scripts and results | Sec. III A |
 | `prototype/qpu/sqdrift_hw/` | SqDRIFT circuits on `ibm_chicago`: construction, submission, analysis, job records and analysed results | Sec. III B |
 | `prototype/study_b/` | CASSCF task lists, results (energies and subspace sizes per macroiteration, solver summaries) and summaries | Sec. III C |
 
@@ -43,7 +43,7 @@ unchanged. The table below maps them to the paper.
 
 | item | script | data |
 |---|---|---|
-| Fig. 3, subspace dimension and error in the larger active spaces | `prototype/study_c/drafts/plot_fig78_rohf.py` (`fig7_rohf`) | `prototype/study_c/scans/` |
+| Fig. 3, subspace dimension and error in the larger active spaces | `prototype/study_c/drafts/plot_fig78_rohf.py` (`fig7_two`) | `prototype/study_c/scans/` |
 | Fig. 4, error against the number of shots for all sample sources | same script (`fig_samplers_col`) | `prototype/study_c/scans/` |
 | Fig. 5, SqDRIFT samples from `ibm_chicago` | `prototype/qpu/sqdrift_hw/hw_plot_ref22.py` | `prototype/qpu/sqdrift_hw/hw/`, `prototype/qpu/runs/*/snapshot.json`, `prototype/study_a_orbitals/runs/results/`, `prototype/study_c/scans/` |
 | Fig. 6, removal of drawn SqDRIFT terms | `prototype/qpu/sqdrift_hw/plot_gate_removal.py` | computed in the script |
@@ -71,8 +71,7 @@ unchanged. The table below maps them to the paper.
   calls `cluster/agent_kit/scripts/run_case.sh` with an OpenMolcas input and the options of the `omq` solver server.
   The options of every run are also listed in Tables S7 and S8 of the SM.
 
-The task lists and records contain the absolute paths of the machine on which the calculations ran. Relative to the
-root of this repository, the paths after `src/openmolcas-qiskit-interface/` are the same.
+The paths in the task lists and records are relative to the root of this repository.
 
 ## Regenerating the figures
 

@@ -1,6 +1,5 @@
 #!/bin/bash
-# Study C, round 2 (Werner's go 2026-11-07: Fe2S2 Krylov states and scans, N2 CAS(10,20) Krylov states with
-# 8 threads, SqDRIFT sizing; nice 10). One part per call, each started with nohup and its own PID file:
+# Study C, round 2 (Werner's go 2026-11-07: Fe2S2 Krylov states and scans, SqDRIFT sizing; nice 10). One part per call, each started with nohup and its own PID file:
 #   fe2s2_exact       exact-state scans of Fe2S2 (22,16), CSF subspace only (product counted, not solved): NO basis,
 #                     split by occupation, split by projector; 10 seeds, 1 thread each
 #   fe2s2_exact_det   the same with the alpha x beta product solved up to 2 M determinants, seeds 0-2, NO basis and
@@ -12,7 +11,6 @@
 #   fe2s2_skqd_scans  (waits for the Krylov states) SKQD scans in the NO and the occupation-split basis, as
 #                     fe2s2_exact (10 seeds, CSF only) and fe2s2_exact_det (seeds 0-2, product solved)
 #   n2_18_skqd        SKQD scans of N2 CAS(10,18) from the stored Krylov states (1 000 – 1 M and 3 M / 10 M shots)
-#   n2_20_skqd        dt and Krylov states of N2 CAS(10,20) (8 threads), then its SKQD scan
 #   sqdrift_probe     single SqDRIFT circuits on N2 CAS(10,18) and Fe2S2 (22,16) (first version: expm_multiply,
 #                     stopped after the first circuit; rerun with --lanczos, see README)
 # Changed 21:35 (fe2s2_exact split into CSF-only and det runs; fe2s2_skqd_scans) as a new file: the parts started
@@ -78,15 +76,6 @@ n2_18_skqd)
         --ref $SHM/ref/n2_cas10_18 --samplers skqd --skqd-states $K --seeds $SEEDS --shots 3000000,10000000 \
         --product-cap 4000000 &
     wait ;;
-n2_20_skqd)
-    threads 8; F=$P/fcidump/n2_cas10_20/n2.FciDmp; K=$SHM/krylov/n2_cas10_20_rhf; cd $SHM/ref
-    [ -s n2_cas10_20_dt.json ] || run n2_cas10_20_dt $PY $P/dt.py $F n2_cas10_20 n2_cas10_20_dt --rtol 1e-4 \
-        --max-steps 40 || exit 1
-    DT=$($PY -c "import json; print(json.load(open('n2_cas10_20_dt.json'))['dt'])")
-    cd $SHM/krylov; run n2_cas10_20_rhf $PY $P/krylov_c.py $F $K --dt $DT || exit 1
-    threads 1; cd $SC
-    run C_N2_cas10_20_skqd $PY $P/scan_c.py $F N2_cas10_20 C_N2_cas10_20_skqd.jsonl --ref $SHM/ref/n2_cas10_20 \
-        --samplers skqd --skqd-states $K --seeds $SEEDS --shots $SHOTS ;;
 sqdrift_probe)
     threads 1; mkdir -p $SHM/probe; cd $SHM/probe
     run lz_n2_18 $PY $P/sqdrift_probe.py $P/fcidump/n2_cas10_18/n2.FciDmp $P/scans/sqdrift_probe_n2_18.jsonl \

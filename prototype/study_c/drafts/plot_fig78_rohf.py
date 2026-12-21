@@ -1,14 +1,16 @@
 """Drafts of Fig. 7 (Sec. III E) and of the SI figure against shots (the former Fig. 8, moved to the SI on 2026-12-14) with [Fe2S2(SCH3)4]2- CAS(22e,16o) in ROHF orbitals (canonical and
 split-localized) instead of the CASSCF natural orbitals and the CASSCF split basis (2026-12-13).
 
-fig7_rohf: error against subspace dimension for the CSFs of the sampled configurations and the alpha x beta product of
+fig7_two (Fig. 3 of the paper): error against subspace dimension for the CSFs of the sampled configurations and the alpha x beta product of
            the sampled strings, SKQD and SqDRIFT (N = 50) samples (no exact ground-state samples and no CSFs of the
            configurations of the product, 2026-12-14); style of Fig. 3 (colour = sampler, line and marker = subspace); inset: <S^2> of
            the product solutions (spin penalty 0.1, as the paper's products) against their dimension, own y range per
-           panel; single column (8.5 cm) without the chemical-accuracy line (2026-12-14).
+           panel; single column (8.5 cm) without the chemical-accuracy line (2026-12-14); since 2026-12-21 without N2
+           CAS(10e,20o) (Werner: dropped everywhere), N2 (10e,18o) and split-localized Fe2S2 below each other as in Fig. 4,
+           one legend above both panels.
 figS_shots_rohf (SI, former fig8_rohf): CSFs of the sampled configurations against shots, one row: N2 CAS(10e,18o), Fe2S2 canonical ROHF and
-           split-localized ROHF; SKQD and SqDRIFT samples with the styles of the CSF curves of fig7_rohf (2026-12-14:
-           no exact samples, no N2 CAS(10e,20o), no row against the dimension, which repeats fig7_rohf).
+           split-localized ROHF; SKQD and SqDRIFT samples with the styles of the CSF curves of fig7_two (2026-12-14:
+           no exact samples, no N2 CAS(10e,20o), no row against the dimension, which repeats fig7_two).
 
 Both ROHF Hamiltonians carry no point-group labels (ORBSYM = 1 for all orbitals), so the CSF counts and the full space
 (4 504 864 singlet CSFs) cover all irreducible representations in both bases.
@@ -16,7 +18,8 @@ Both ROHF Hamiltonians carry no point-group labels (ORBSYM = 1 for all orbitals)
 Added: the alpha x beta product of the canonical ROHF SqDRIFT samples (seed 0) at 1e4 and 3e4 shots, beyond the scan's
 cap of 1e5 determinants, from the chain solve scans/C_Fe2S2_rohf_can_sqdrift_g50_det_chain3e4.jsonl (converged).
 
-Usage: python drafts/plot_fig78_rohf.py  -> drafts/fig7_rohf.{png,pdf}, drafts/figS_shots_rohf.{png,pdf}; prints the series
+Usage: python drafts/plot_fig78_rohf.py  -> drafts/fig7_two.{png,pdf}, drafts/figS_shots_rohf.{png,pdf}; prints the series
+       Fig. 3 of the paper: cp drafts/fig7_two.pdf notes/figures/study_c_subspaces.pdf (and .png)
 """
 
 import sys
@@ -33,7 +36,7 @@ import plot_study_c as P  # noqa: E402
 
 LEGEND_LW = 0.6
 YLABEL = r"$\Delta E$ (mH)"
-FULL = {"N2_18": 2_082_144, "N2_20": 6_583_040, "rohf_can": 4_504_864, "rohf_split": 4_504_864}
+FULL = {"N2_18": 2_082_144, "rohf_can": 4_504_864, "rohf_split": 4_504_864}
 RESOLVED = {"C_Fe2S2_rohf_can_sqdrift_g50": "C_Fe2S2_rohf_can_sqdrift_g50_det_chain3e4.jsonl",
             "C_Fe2S2_rohf_split_exact": "C_Fe2S2_rohf_split_exact_det_resolve.jsonl"}  # 1e5: first solves unconverged (72-393 mH), re-solve and chain agree (5.6 mH)
 FE = P.FE
@@ -132,7 +135,6 @@ def s2_inset(ax, curves):
 
 DIM_PANELS = {  # key -> (title, scan stem, sample sources, Fe2S2)
     "n2_18": ("N$_2$ (10e,18o)", "C_N2_cas10_18", ["skqd", "sqdrift_g50"], False),
-    "n2_20": ("N$_2$ (10e,20o)", "C_N2_cas10_20", ["skqd"], False),
     "fe_can": ("Fe$_2$S$_2$ (22e,16o), canonical", "C_Fe2S2_rohf_can", ["skqd", "sqdrift_g50"], True),
     "fe_split": ("Fe$_2$S$_2$ (22e,16o), split-localized", "C_Fe2S2_rohf_split", ["skqd", "sqdrift_g50"], True),
 }
@@ -165,23 +167,23 @@ def dim_panel(ax, key, lab):
     s2_inset(ax, s2)
 
 
-def fig7():
-    """Fig. 4 (since 2026-12-16 without canonical Fe2S2, which goes to the SM): 2 x 2 in one column, (a) and (b) N2,
-    (c) Fe2S2 split-localized, the legend in the fourth place; no chemical-accuracy line."""
-    fig, axes = plt.subplots(2, 2, figsize=(8.5 * P.CM, 8.2 * P.CM), sharex=True, sharey=True,
-                             gridspec_kw=dict(wspace=0.06, hspace=0.45, left=0.155, right=0.985, top=0.955, bottom=0.11))
-    for ax, key, lab in zip(axes.flat, ("n2_18", "n2_20", "fe_split"), "abc"):
-        dim_panel(ax, key, lab)
-    for ax in (axes[1, 0], axes[0, 1]):
-        ax.set_xlabel("subspace dimension", labelpad=1)
-        ax.xaxis.set_tick_params(labelbottom=True)
-    for ax in axes[:, 0]:
+def fig7_two():
+    """Fig. 3 of the paper since 2026-12-21 (Werner: N2 CAS(10e,20o) dropped everywhere): N2 (10e,18o) and Fe2S2
+    split-localized below each other as in Fig. 4, titles inside the panels, one legend above both panels."""
+    fig, axes = plt.subplots(2, 1, figsize=(8.5 * P.CM, 9.0 * P.CM), sharex=True, sharey=True,
+                             gridspec_kw=dict(hspace=0.06, left=0.15, right=0.97, top=0.865, bottom=0.1))
+    for j, (ax, key) in enumerate(zip(axes, ("n2_18", "fe_split"))):
+        dim_panel(ax, key, "ab"[j])
+        ax.set_title("", loc="left")
+        for t in ax.texts:  # panel label of dim_panel: replaced by the label inside, as in Fig. 4
+            t.remove()
+        ax.text(0.98, 0.95, f"({'ab'[j]}) {DIM_PANELS[key][0]}", transform=ax.transAxes, ha="right", va="top",
+                fontsize=7.5)
         ax.set_ylabel(YLABEL, labelpad=1)
-    slot = axes[1, 1]
-    slot.axis("off")
-    leg = slot.legend(handles=legend_handles(), loc="center", fontsize=7, handlelength=2.6, handletextpad=0.5,
-                      borderpad=0.4, labelspacing=0.35, **P.LEGEND_BOX)
-    leg.get_frame().set_linewidth(LEGEND_LW)
+        ax.tick_params(labelsize=7)
+    axes[-1].set_xlabel("subspace dimension", labelpad=1)
+    legend(fig, legend_handles(), 2, fontsize=7, bbox_to_anchor=(0.56, 0.995), handletextpad=0.5, borderpad=0.4,
+           labelspacing=0.3)
     return fig
 
 
@@ -388,7 +390,7 @@ def fig_canonical_si():
 
 
 if __name__ == "__main__":
-    for name, make in (("fig7_rohf", fig7), ("figS_shots_rohf", fig8), ("fig_samplers_large", fig_samplers_large), ("fig_samplers_large_prod", fig_samplers_large_prod), ("fig_samplers_col", fig_samplers_col), ("fig_canonical_si", fig_canonical_si)):
+    for name, make in (("fig7_two", fig7_two), ("figS_shots_rohf", fig8), ("fig_samplers_large", fig_samplers_large), ("fig_samplers_large_prod", fig_samplers_large_prod), ("fig_samplers_col", fig_samplers_col), ("fig_canonical_si", fig_canonical_si)):
         f = make()
         for ext in ("png", "pdf"):
             f.savefig(HERE / f"{name}.{ext}", dpi=200)
