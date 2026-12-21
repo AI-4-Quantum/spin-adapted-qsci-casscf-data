@@ -215,7 +215,7 @@ def panel_J(panel):
     return fit(ref), skqd, hw
 
 
-def j_inset(ax, panel, box=None):
+def j_inset(ax, panel, box=None, inline_label=False):
     """Inset J against shots: SKQD (markers of the shot counts of the main panel in their colours), hardware in (c),
     J of the exact ladder dotted."""
     jref, skqd, hw = panel_J(panel)
@@ -242,12 +242,20 @@ def j_inset(ax, panel, box=None):
     ins.set_xlim(7e2, 1.5e6 if panel[0] == "C22" else 1.5e5)
     ins.set_xticks([1e3, 1e5] if panel[0] != "C22" else [1e3, 1e4, 1e5, 1e6])
     ins.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
-    ins.set_xticklabels(["$10^3$", "$10^5$"] if panel[0] != "C22" else ["$10^3$", "", "$10^5$", ""])
+    ins.set_xticklabels(["$10^3$", "$10^5$"] if panel[0] != "C22" else
+                        (["$10^3$", "", "", "$10^6$"] if inline_label else ["$10^3$", "", "$10^5$", ""]))
     ins.tick_params(labelsize=5.5, length=1.5, pad=1, width=0.5)
     for sp in ins.spines.values():
         sp.set_linewidth(0.5)
     ins.text(0.95, 0.07, r"$J$ (cm$^{-1}$)", transform=ins.transAxes, fontsize=5.5, ha="right", va="bottom")
-    ins.set_xlabel("shots", fontsize=5.5, labelpad=0)
+    if inline_label:  # "shots" between the tick labels, on their line (Werner 2026-12-21); outer tick labels pushed outwards
+        tl = ins.get_xticklabels()
+        tl[0].set_ha("right")
+        tl[-1].set_ha("left")
+        ins.text(0.5, 0, "shots", transform=ins.transAxes + matplotlib.transforms.ScaledTranslation(0, -3.0 / 72,
+                 ax.figure.dpi_scale_trans), fontsize=5.5, ha="center", va="top")
+    else:
+        ins.set_xlabel("shots", fontsize=5.5, labelpad=0)
     return ins
 
 
@@ -259,14 +267,14 @@ def shots_tex(n):
 
 
 def fig_levels(panels, labels="abc", cas_xy=(0.04, 0.97, "left", "top"), row2=1.0, c_ratio=1.0, exact_ref=False,
-               insets=False):
+               insets=False, label_a=False, vs_s=False):
     """E(S) - E(0) against S(S+1) (a Heisenberg ladder is a straight line of slope J): exact ladder and SKQD samples
     at 1e3, 1e4, 1e5 shots, for the Fe2S2 CAS(22e,16o) split-localized basis also the ibm_chicago shots; three panels
     in a 2 x 2 grid, legend in the fourth cell; row2: relative height of the second row, c_ratio: width of panel (c)
     relative to the legend cell; y ranges fitted to all plotted points."""
-    h_cm = 4.0 * (1 + row2)
+    h_cm = 4.0 * (1 + row2) + (0.35 if label_a else 0.0)
     fig = plt.figure(figsize=(8.5 * P.CM, h_cm * P.CM))
-    outer = fig.add_gridspec(2, 1, hspace=0.6 / (1 + row2), left=0.15, right=0.985, top=1 - 0.4 / h_cm,
+    outer = fig.add_gridspec(2, 1, hspace=(0.85 if label_a else 0.6) / (1 + row2), left=0.15, right=0.985, top=1 - 0.4 / h_cm,
                              bottom=0.95 / h_cm, height_ratios=[1, row2])
     top = outer[0].subgridspec(1, 2, wspace=0.36)
     bottom = outer[1].subgridspec(1, 2, wspace=0.08, width_ratios=[c_ratio, 1])
@@ -275,7 +283,8 @@ def fig_levels(panels, labels="abc", cas_xy=(0.04, 0.97, "left", "top"), row2=1.
     axes[0, 1] = fig.add_subplot(top[1], sharex=axes[0, 0])
     axes[1, 0] = fig.add_subplot(bottom[0], sharex=axes[0, 0])
     axes[1, 1] = fig.add_subplot(bottom[1])
-    x = np.array([S * (S + 1) for S in range(6)])
+    x = np.arange(6) if vs_s else np.array([S * (S + 1) for S in range(6)])  # vs_s: draft against S (Werner 2026-12-21)
+    xlab = r"$S$" if vs_s else r"$S(S+1)$"
     hw_label = None
     for ax, lab, panel in zip([axes[0, 0], axes[0, 1], axes[1, 0]], labels, panels):
         title, cas = (panel[2], panel[3]) if panel[0] == "C22" else (panel[2], panel[5])
@@ -305,16 +314,24 @@ def fig_levels(panels, labels="abc", cas_xy=(0.04, 0.97, "left", "top"), row2=1.
             print(f"      hw {hw[0]}: " + " ".join(f"{(hw[1][S] - hw[1][0]) * 1e3:.2f}" for S in range(6)))
         pad = 0.06 * (hi - lo)
         ax.set_ylim(lo - pad, hi + pad)
-        ax.set_xticks([0, 10, 20, 30])
-        ax.set_xlim(-1.5, 31.5)
+        if vs_s:
+            ax.set_xticks(range(6))
+            ax.set_xlim(-0.3, 5.3)
+        else:
+            ax.set_xticks([0, 10, 20, 30])
+            ax.set_xlim(-1.5, 31.5)
         ax.set_title(title, loc="left", pad=1.5, fontsize=7.5)
         ax.text(cas_xy[0], cas_xy[1], cas, transform=ax.transAxes, ha=cas_xy[2], va=cas_xy[3], fontsize=7)
         ax.text(-0.02, 1.02, f"({lab})", transform=ax.transAxes, fontweight="bold", ha="right", va="bottom", fontsize=9)
-        if insets:
-            j_inset(ax, panel)
-    axes[1, 0].set_xlabel(r"$S(S+1)$", labelpad=1)
-    axes[0, 1].set_xlabel(r"$S(S+1)$", labelpad=1)
-    axes[0, 0].tick_params(labelbottom=False)
+        if insets:  # against S the curves rise steeply at high S: insets further right and down
+            j_inset(ax, panel, box=((0.68, 0.12, 0.30, 0.24) if panel[0] == "C22" else (0.64, 0.13, 0.30, 0.25)) if vs_s else None,
+                    inline_label=vs_s)
+    axes[1, 0].set_xlabel(xlab, labelpad=1)
+    axes[0, 1].set_xlabel(xlab, labelpad=1)
+    if label_a:  # draft (Hampus/Werner 2026-12-21): tick labels and axis label also in (a), as in (b)
+        axes[0, 0].set_xlabel(xlab, labelpad=1)
+    else:
+        axes[0, 0].tick_params(labelbottom=False)
     for ax in axes[:, 0]:
         ax.set_ylabel(r"$E(S)-E_\mathrm{exact}(0)$ (mH)" if exact_ref else r"$E(S)-E(0)$ (mH)", labelpad=1)
     h = [Line2D([], [], color="black", marker="o", ms=3.5, mfc="black", mec="black", mew=0.5, lw=1.1, label="exact")]
@@ -353,6 +370,14 @@ if __name__ == "__main__":
             f.savefig(HERE / f"ladder_levels_jinset.{ext}", dpi=300)
         print(HERE / "ladder_levels_jinset.png")
         sys.exit()
+    if "--drafts-1221" in sys.argv:  # drafts for Werner 2026-12-21, not copied into the paper (other file names)
+        for name, kw in (("ladder_levels_draft_a", dict(label_a=True)), ("ladder_levels_draft_vsS", dict(label_a=True, vs_s=True))):
+            f = fig_levels(LOC, row2=1.4, c_ratio=1.45, exact_ref=True, insets=True, **kw)
+            for ext in ("png", "pdf"):
+                f.savefig(HERE / f"{name}.{ext}", dpi=200)
+            plt.close(f)
+            print(HERE / f"{name}.png")
+        sys.exit()
     if "--exact-ref" in sys.argv:  # draft: energies relative to the exact singlet
         f = fig_levels(LOC, row2=1.4, c_ratio=1.45, exact_ref=True)
         for ext in ("png", "pdf"):
@@ -360,8 +385,8 @@ if __name__ == "__main__":
         print(HERE / "ladder_levels_exactref.png")
         sys.exit()
     # Fig. 8 and the SM figure relative to the exact singlet since 2026-12-17 (Werner)
-    for name, make in (("ladder_J", fig_J), ("ladder_levels", lambda: fig_levels(LOC, row2=1.4, c_ratio=1.45, exact_ref=True, insets=True)),
-                       ("ladder_levels_si", lambda: fig_levels(SI, cas_xy=(0.96, 0.5, "right", "center"), exact_ref=True))):
+    for name, make in (("ladder_J", fig_J), ("ladder_levels", lambda: fig_levels(LOC, row2=1.4, c_ratio=1.45, exact_ref=True, insets=True, label_a=True, vs_s=True)),  # against S since 2026-12-21 (Werner)
+                       ("ladder_levels_si", lambda: fig_levels(SI, cas_xy=(0.96, 0.96, "right", "top"), exact_ref=True, label_a=True, vs_s=True))):
         f = make()
         for ext in ("png", "pdf"):
             f.savefig(HERE / f"{name}.{ext}", dpi=200)

@@ -106,11 +106,11 @@ def legend_handles(subspaces=True):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-def s2_inset(ax, curves):
+def s2_inset(ax, curves, box=(0.2, 0.1, 0.3, 0.3)):
     """<S^2> of the alpha x beta product solutions against their dimension, in the empty lower-left corner, moved right
     so that its tick labels stay inside the main axes; own y range per panel (ticks 0 and one rounded value), x range
     of the data, y label at the top of its left side."""
-    ins = ax.inset_axes([0.2, 0.1, 0.3, 0.3], zorder=5)
+    ins = ax.inset_axes(list(box), zorder=5)
     ins.set_facecolor("white")
     for sp in ins.spines.values():
         sp.set_visible(True)
@@ -140,7 +140,7 @@ DIM_PANELS = {  # key -> (title, scan stem, sample sources, Fe2S2)
 }
 
 
-def dim_panel(ax, key, lab):
+def dim_panel(ax, key, lab, inset_box=(0.2, 0.1, 0.3, 0.3)):
     """Error against subspace dimension, CSFs and alpha x beta product, <S^2> inset (one panel of Fig. 4)."""
     title, base, sources, fe = DIM_PANELS[key]
     print(f"[{lab}] {title}")
@@ -164,26 +164,34 @@ def dim_panel(ax, key, lab):
     ax.xaxis.set_major_locator(plt.LogLocator(base=100))
     ax.set_title(title, loc="left", pad=1.5, fontsize=7.5)
     P.panel_label(ax, f"({lab})")
-    s2_inset(ax, s2)
+    s2_inset(ax, s2, box=inset_box)
 
 
 def fig7_two():
     """Fig. 3 of the paper since 2026-12-21 (Werner: N2 CAS(10e,20o) dropped everywhere): N2 (10e,18o) and Fe2S2
-    split-localized below each other as in Fig. 4, titles inside the panels, one legend above both panels."""
-    fig, axes = plt.subplots(2, 1, figsize=(8.5 * P.CM, 9.0 * P.CM), sharex=True, sharey=True,
-                             gridspec_kw=dict(hspace=0.06, left=0.15, right=0.97, top=0.865, bottom=0.1))
+    split-localized below each other as in Fig. 4, panel labels top left, legend in the lower right of (b) (labels
+    without "samples"), <S^2> insets clear of the x axis; y range to 500 mH for the labels."""
+    fig, axes = plt.subplots(2, 1, figsize=(8.5 * P.CM, 7.6 * P.CM), sharex=True, sharey=True,
+                             gridspec_kw=dict(hspace=0.06, left=0.15, right=0.97, top=0.985, bottom=0.115))
     for j, (ax, key) in enumerate(zip(axes, ("n2_18", "fe_split"))):
-        dim_panel(ax, key, "ab"[j])
+        dim_panel(ax, key, "ab"[j], inset_box=(0.1, 0.15, 0.28, 0.3))
         ax.set_title("", loc="left")
-        for t in ax.texts:  # panel label of dim_panel: replaced by the label inside, as in Fig. 4
+        for t in list(ax.texts):  # panel label of dim_panel: replaced by the label inside, top left
             t.remove()
-        ax.text(0.98, 0.95, f"({'ab'[j]}) {DIM_PANELS[key][0]}", transform=ax.transAxes, ha="right", va="top",
+        ax.set_ylim(0.1, 500)
+        ax.set_yticks([0.1, 1, 10, 100])
+        ax.text(0.02, 0.95, f"({'ab'[j]}) {DIM_PANELS[key][0]}", transform=ax.transAxes, ha="left", va="top",
                 fontsize=7.5)
         ax.set_ylabel(YLABEL, labelpad=1)
         ax.tick_params(labelsize=7)
     axes[-1].set_xlabel("subspace dimension", labelpad=1)
-    legend(fig, legend_handles(), 2, fontsize=7, bbox_to_anchor=(0.56, 0.995), handletextpad=0.5, borderpad=0.4,
-           labelspacing=0.3)
+    h = [Line2D([], [], color=c, lw=4, solid_capstyle="butt", label=lab)
+         for c, lab in ((COLOR["skqd"], "SKQD"), (COLOR["sqdrift_g50"], "SqDRIFT"))]
+    h += [Line2D([], [], ls=ls, marker=mk, lw=1.1, label=lab, **mstyle("0.25", filled, ms=3.4))
+          for ls, mk, filled, lab in SUBSPACE.values()]
+    leg = axes[1].legend(handles=h, loc="lower right", fontsize=6, handlelength=1.5, handletextpad=0.3,
+                         borderpad=0.25, labelspacing=0.15, borderaxespad=0.25, **P.LEGEND_BOX)
+    leg.get_frame().set_linewidth(LEGEND_LW)
     return fig
 
 
@@ -351,9 +359,9 @@ def fig_samplers_col():
                              gridspec_kw=dict(hspace=0.06, left=0.165, right=0.97, top=0.985, bottom=0.115))  # of the curves
     for j, (ax, key) in enumerate(zip(axes, ("n2_18", "fe_split"))):
         title = shots_panel(ax, key)
-        ax.set_ylim(0.1, 300)
+        ax.set_ylim(0.1, 600)  # room for the panel labels top left (2026-12-21)
         ax.set_yticks([0.1, 1, 10, 100])
-        ax.text(0.98, 0.95, f"({'ab'[j]}) {title}", transform=ax.transAxes, ha="right", va="top", fontsize=7.5)
+        ax.text(0.02, 0.95, f"({'ab'[j]}) {title}", transform=ax.transAxes, ha="left", va="top", fontsize=7.5)
         ax.set_ylabel(YLABEL, labelpad=1)
         ax.tick_params(labelsize=7)
     axes[-1].set_xlabel("shots", labelpad=1)

@@ -348,8 +348,7 @@ def main_csf_all():
     panel_22(top[2], "c")
     for j, (label, title) in enumerate(RUNS_FIG):
         panel_csf(bot[j], csf_series_10(label), "de"[j], None)
-        if j == 1:  # (e): the hardware, recovery and noiseless curves overlap, zoom in the empty upper right (Werner 2026-12-16)
-            zoom(bot[j], csf_series_10(label), [0.5, 0.43, 0.49, 0.56], (8.5e2, 3.3e3), (0.18, 0.88))
+        # (e) without the zoom inset since 2026-12-21 (Werner, after Hampus: the inset lay over the data)
         bot[j].set_ylim(*top[j].get_ylim())
         bot[j].set_yticks(top[j].get_yticks(), [t.get_text() for t in top[j].get_yticklabels()])
         bot[j].set_ylim(*top[j].get_ylim())
