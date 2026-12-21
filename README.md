@@ -1,6 +1,6 @@
 # Data for "Spin-adapted quantum-selected configuration interaction in complete active space self-consistent field calculations"
 
-H. Brunander, E. Ricci and W. Dobrautz, submitted (2026). Data version 1.0.0, doi:10.5281/zenodo.25480908.
+H. Brunander, E. Ricci and W. Dobrautz, submitted (2026). Data version 1.1.0; all versions: doi:10.5281/zenodo.25480907.
 
 This repository contains the inputs, the processed results and the scripts behind the figures and tables of the
 main text, and two tables of the supplementary material (SM) that use the same calculations. Every data figure and
@@ -51,7 +51,7 @@ unchanged. The table below maps them to the paper.
 | Fig. 8, spin ladder of Fe₂S₂ | `prototype/study_a_orbitals/drafts/plot_ladder_figs.py` | `prototype/study_a_orbitals/runs*/results/`, `prototype/study_a/*/results/`, `prototype/study_c/scans/` |
 | Table S5, final CASSCF energies and subspaces | `prototype/study_b/table_study_b.py` | `prototype/study_b/summary_*.md` (from `summarize.py`) |
 | Table S13, exchange couplings | `prototype/study_a_orbitals/drafts/table_ladder_new.py` | as Fig. 8 |
-| CAS(10e,10o) subspace comparison (SM, Figs. S8 and S9; numbers in the introduction) | `prototype/study_a_orbitals/drafts/plot_fig3_new.py` | `prototype/study_a_orbitals/runs*/results/` |
+| CAS(10e,10o) subspace comparison (SM, Figs. S8 and S9) | `prototype/study_a_orbitals/drafts/plot_fig3_new.py` | `prototype/study_a_orbitals/runs*/results/` |
 
 ## How the results were produced
 
