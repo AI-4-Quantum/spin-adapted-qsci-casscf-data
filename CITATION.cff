@@ -11,12 +11,15 @@ authors:
     given-names: Werner
     orcid: "https://orcid.org/0000-0001-6479-1874"
     affiliation: "Center for Advanced Systems Understanding (CASUS), Helmholtz-Zentrum Dresden-Rossendorf (HZDR)"
-version: "1.1.0"
+version: "1.1.1"
 doi: "10.5281/zenodo.25480907"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25480908"
     description: "version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25491700"
+    description: "version 1.1.0"
 license: CC-BY-4.0
 preferred-citation:
   type: article

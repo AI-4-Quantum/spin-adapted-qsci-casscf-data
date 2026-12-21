@@ -1,6 +1,6 @@
 # Data for "Spin-adapted quantum-selected configuration interaction in complete active space self-consistent field calculations"
 
-H. Brunander, E. Ricci and W. Dobrautz, submitted (2026). Data version 1.1.0; all versions: doi:10.5281/zenodo.25480907.
+H. Brunander, E. Ricci and W. Dobrautz, submitted (2026). Data version 1.1.1; all versions: doi:10.5281/zenodo.25480907.
 
 This repository contains the inputs, the processed results and the scripts behind the figures and tables of the
 main text, and two tables of the supplementary material (SM) that use the same calculations. Every data figure and

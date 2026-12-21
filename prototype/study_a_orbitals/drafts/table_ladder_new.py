@@ -62,7 +62,8 @@ for s, label, src, ref_folder, ref_stem in BLOCKS:
                     e[S] = float(np.median(es))
                     worst = max(worst, float(np.median([r[f"csf_err_{2 * S}"] for r in v])))
             cells.append(f"{fit(e):.1f}" if len(e) == 6 and worst < 0.010 else "--")
-        lines.append(f"{label} & {name} & " + " & ".join(cells) + rf" \\ % {seeds} seeds")
+        lines.append(f"{label} & {name} & " + " & ".join(cells) + r" \\")  # no comments in the paper sources
+        print(f"{label}, {name}: {seeds} seeds")
     ref_name = ("CASCI (" + label + ")") if label.startswith("ROHF") else ("conventional CASSCF (" + label.split(", ")[1] + ")")  # not "exact" (Werner 2026-12-17)
     lines.append(rf"\multicolumn{{2}}{{l}}{{{ref_name}}} & \multicolumn{{5}}{{c}}{{{fit(ref):.1f}}} \\")
 lines += [r"\hline\hline", r"\end{tabular}", ""]
