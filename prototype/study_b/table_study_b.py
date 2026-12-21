@@ -16,26 +16,17 @@ ROWS = [  # setting, system column, samples column (None: section heading); free
     # Fe2S2 block (B6_*) left out (Werner 2026-12-15; pruning only mentioned in the Methods); state-averaged and
     # state-specific rows (B3_N2SA2, B10_*, B8_N2SS2, B3_N2C1SA4*) left out with their SM section (Werner 2026-12-19)
     (None, r"N$_2$, CAS(10e,10o), $D_{2h}$ (2\,640 $A_g$ CSFs)", None),
-    # N2 in the main text without the natural-orbital working basis since 2026-12-21 (Werner; reruns full_n2_given),
-    # the runs with it stay as the comparison of the SM section on the working basis
-    ("B1_N2_skqd_given", "without the natural-orbital working basis", "SKQD, RHF"),
-    ("B4_N2_sqdrift_given", "without the natural-orbital working basis", "SqDRIFT, RHF"),
-    ("B7_N2_gugaexact_given", "without the natural-orbital working basis", "exact ground state"),
-    ("B7_N2_gugaexact_fresh_given", "without the natural-orbital working basis, not accumulated", "exact ground state"),
-    ("B1_N2_skqd_natorb", "natural orbitals", "SKQD, RHF"),
-    ("B4_N2_sqdrift_natorb", "natural orbitals", "SqDRIFT, RHF"),
-    ("B7_N2_gugaexact_natorb", "natural orbitals", "exact ground state"),
-    ("B7_N2_gugaexact_fresh_natorb", "natural orbitals, not accumulated", "exact ground state"),
+    # natural-orbital working basis (B*_natorb) and the C2h block from high-spin ROHF orbitals (B5_Fe2S2c2h_*) left out
+    # with their SM section (Werner 2026-12-21); setting column only for the rows that differ from the default
+    ("B1_N2_skqd_given", "", "SKQD, RHF"),
+    ("B4_N2_sqdrift_given", "", "SqDRIFT, RHF"),
+    ("B7_N2_gugaexact_given", "", "exact ground state"),
+    ("B7_N2_gugaexact_fresh_given", "not accumulated", "exact ground state"),
     (None, r"Fe$_2$S$_2$, CAS(10e,10o), localized orbitals (19\,404 CSFs)", None),
-    ("B4_Fe2S2keep_gugaexact", "no freeze", "exact ground state"),
-    ("B2_Fe2S2keep_skqd_bs_1000", "no freeze", "SKQD, open-shell"),
-    ("B2_Fe2S2keep_skqd_bs_3000", r"no freeze, $3\times10^3$ shots", "SKQD, open-shell"),
-    ("B4_Fe2S2keep_sqdrift_bs", "no freeze", "SqDRIFT, open-shell"),
-    (None, r"Fe$_2$S$_2$, CAS(10e,10o), $C_{2h}$, from high-spin ROHF orbitals (4\,936 $A_g$ CSFs)", None),
-    ("B5_Fe2S2c2h_skqd_bsloc_given", r"without the natural-orbital working basis, freeze $2\,\mu$H", "SKQD, open-shell"),
-    ("B5_Fe2S2c2h_skqd_bsloc", r"natural orbitals, freeze $2\,\mu$H", "SKQD, open-shell"),
-    ("B5_Fe2S2c2h_skqd_bsloc_nofreezebasis", r"natural orbitals, freeze $2\,\mu$H$^b$", "SKQD, open-shell"),
-    ("B5_Fe2S2c2h_sqdrift_bsloc", r"natural orbitals, freeze $2\,\mu$H", "SqDRIFT, open-shell"),
+    ("B4_Fe2S2keep_gugaexact", "", "exact ground state"),
+    ("B2_Fe2S2keep_skqd_bs_1000", "", "SKQD, open-shell"),
+    ("B2_Fe2S2keep_skqd_bs_3000", r"$3\times10^3$ shots", "SKQD, open-shell"),
+    ("B4_Fe2S2keep_sqdrift_bs", "", "SqDRIFT, open-shell"),
 ]
 
 
