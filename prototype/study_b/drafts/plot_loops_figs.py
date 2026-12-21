@@ -132,11 +132,11 @@ COLUMNS_V3 = [  # draft 2026-12-16 (Werner: main text shows accumulation and the
 ]
 
 
-def fig_convergence_v3():
+def fig_convergence_v3(gap=False):
     """Two columns in one column width (8.5 cm), energy error above, CSFs below, legend on top with the four settings."""
     runs = run_dirs()
-    fig, axes = plt.subplots(2, 2, figsize=(8.5 * P.CM, 8.0 * P.CM), sharex="col",
-                             gridspec_kw=dict(wspace=0.12, hspace=0.06, left=0.15, right=0.99, top=0.85, bottom=0.11))
+    fig, axes = plt.subplots(2, 2, figsize=(8.5 * P.CM, (8.3 if gap else 8.0) * P.CM), sharex="col",  # gap: draft 2026-12-21
+                             gridspec_kw=dict(wspace=0.12, hspace=0.06, left=0.15, right=0.99, top=0.83 if gap else 0.85, bottom=0.11))
     used = []
     for j, (title, corner, delta, items) in enumerate(COLUMNS_V3):
         ax_e, ax_n = axes[:, j]
@@ -326,6 +326,12 @@ def fig_summary():
 
 
 if __name__ == "__main__":
+    if "--draft-gap" in sys.argv:  # draft 2026-12-21: more room between legend and panel labels, not copied into the paper
+        f = fig_convergence_v3(gap=True)
+        for ext in ("png", "pdf"):
+            f.savefig(HERE / f"loops_convergence_draft_gap.{ext}", dpi=300)
+        print(HERE / "loops_convergence_draft_gap.png")
+        sys.exit()
     if "--v3" in sys.argv:  # two-column draft, not copied into the paper
         f = fig_convergence_v3()
         for ext in ("png", "pdf"):
@@ -340,7 +346,7 @@ if __name__ == "__main__":
         sys.exit()
     # Fig. 7 since 2026-12-16: the two-column version (COLUMNS_V3); the C2h panel is an SM figure; the draft
     # loops_summary (not in the paper) only with --summary, it reads the OpenMolcas outputs (not in the data repository)
-    figs = [("loops_convergence", fig_convergence_v3), ("loops_c2h_si", fig_c2h_si)]
+    figs = [("loops_convergence", lambda: fig_convergence_v3(gap=True)), ("loops_c2h_si", fig_c2h_si)]  # gap since 2026-12-21
     if "--summary" in sys.argv:
         figs.append(("loops_summary", fig_summary))
     for name, make in figs:

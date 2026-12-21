@@ -102,10 +102,10 @@ def panel(ax, spec):
     ax.axis("off")
 
 
-def main():
+def main(draft=False):
     """One column, (a) above (b) (Werner 2026-12-16); the legend explains wires and term shapes, kept (filled) and
     left out (open, dashed) are explained in the caption."""
-    fig, axes = plt.subplots(2, 1, figsize=(7.9 * P.CM, 4.9 * P.CM))
+    fig, axes = plt.subplots(2, 1, figsize=(7.9 * P.CM, 5.2 * P.CM))  # 5.2 cm since 2026-12-21 (room below the legend)
     panel(axes[0], N2)
     panel(axes[1], FE)
     h = [Line2D([], [], color=OCC[0], lw=OCC[1], label="occupied"),
@@ -114,12 +114,12 @@ def main():
          Line2D([], [], ls="none", marker="o", ms=4, mfc="white", mec="0.15", mew=0.8, label="counts electrons")]
     fig.legend(handles=h, loc="upper center", bbox_to_anchor=(0.5, 0.995), ncol=4, fontsize=6.0, handlelength=1.5,
                columnspacing=0.7, handletextpad=0.3, borderpad=0.3, **LEGEND_BOX)
-    fig.tight_layout(pad=0.1, h_pad=0.5, rect=(0, 0, 1, 0.9))
-    out = ROOT / "notes" / "figures" / "sqdrift_gate_removal"
+    fig.tight_layout(pad=0.1, h_pad=0.5, rect=(0, 0, 1, 0.85))
+    out = (HERE / "hw" / "gate_removal_draft") if draft else (ROOT / "notes" / "figures" / "sqdrift_gate_removal")
     for ext in ("pdf", "png"):
         fig.savefig(f"{out}.{ext}", dpi=300)
     print(f"{out}.png")
 
 
 if __name__ == "__main__":
-    main()
+    main(draft="--draft" in sys.argv)

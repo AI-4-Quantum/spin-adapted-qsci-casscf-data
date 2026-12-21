@@ -267,7 +267,7 @@ def shots_tex(n):
 
 
 def fig_levels(panels, labels="abc", cas_xy=(0.04, 0.97, "left", "top"), row2=1.0, c_ratio=1.0, exact_ref=False,
-               insets=False, label_a=False, vs_s=False):
+               insets=False, label_a=False, vs_s=False, hw_box=(0.16, -0.03, 0.78, 0.37)):
     """E(S) - E(0) against S(S+1) (a Heisenberg ladder is a straight line of slope J): exact ladder and SKQD samples
     at 1e3, 1e4, 1e5 shots, for the Fe2S2 CAS(22e,16o) split-localized basis also the ibm_chicago shots; three panels
     in a 2 x 2 grid, legend in the fourth cell; row2: relative height of the second row, c_ratio: width of panel (c)
@@ -347,7 +347,7 @@ def fig_levels(panels, labels="abc", cas_xy=(0.04, 0.97, "left", "top"), row2=1.
                                 handlelength=1.9, handletextpad=0.5, borderpad=0.35, labelspacing=0.3, **LEGEND_BOX)
         sys.path.insert(0, str(ORB.parent / "qpu" / "sqdrift_hw"))
         import hw_layout  # noqa: E402  (as the layout insets of Fig. 6, hw_plot_ref.py)
-        ins = axes[1, 1].inset_axes([0.16, -0.03, 0.78, 0.37])
+        ins = axes[1, 1].inset_axes(list(hw_box))
         hw_layout.draw(ins, "Fe2S2_22_split_N50_s0_k500", small=True, rows=(4, 11), single="0.2")
     else:
         leg = axes[1, 1].legend(handles=h, loc="center right", bbox_to_anchor=(1.0, 0.5), fontsize=7,
@@ -371,7 +371,8 @@ if __name__ == "__main__":
         print(HERE / "ladder_levels_jinset.png")
         sys.exit()
     if "--drafts-1221" in sys.argv:  # drafts for Werner 2026-12-21, not copied into the paper (other file names)
-        for name, kw in (("ladder_levels_draft_a", dict(label_a=True)), ("ladder_levels_draft_vsS", dict(label_a=True, vs_s=True))):
+        for name, kw in (("ladder_levels_draft_a", dict(label_a=True)), ("ladder_levels_draft_vsS", dict(label_a=True, vs_s=True)),
+                         ("ladder_levels_draft_gap", dict(label_a=True, vs_s=True, hw_box=(0.2, -0.08, 0.7, 0.33)))):
             f = fig_levels(LOC, row2=1.4, c_ratio=1.45, exact_ref=True, insets=True, **kw)
             for ext in ("png", "pdf"):
                 f.savefig(HERE / f"{name}.{ext}", dpi=200)
@@ -385,7 +386,7 @@ if __name__ == "__main__":
         print(HERE / "ladder_levels_exactref.png")
         sys.exit()
     # Fig. 8 and the SM figure relative to the exact singlet since 2026-12-17 (Werner)
-    for name, make in (("ladder_J", fig_J), ("ladder_levels", lambda: fig_levels(LOC, row2=1.4, c_ratio=1.45, exact_ref=True, insets=True, label_a=True, vs_s=True)),  # against S since 2026-12-21 (Werner)
+    for name, make in (("ladder_J", fig_J), ("ladder_levels", lambda: fig_levels(LOC, row2=1.4, c_ratio=1.45, exact_ref=True, insets=True, label_a=True, vs_s=True, hw_box=(0.2, -0.08, 0.7, 0.33))),  # against S since 2026-12-21 (Werner)
                        ("ladder_levels_si", lambda: fig_levels(SI, cas_xy=(0.96, 0.96, "right", "top"), exact_ref=True, label_a=True, vs_s=True))):
         f = make()
         for ext in ("png", "pdf"):
