@@ -1,10 +1,10 @@
 # Data for "Spin-adapted quantum-selected configuration interaction in complete active space self-consistent field calculations"
 
-H. Brunander, E. Ricci and W. Dobrautz, submitted (2026). Data version 1.1.1; all versions: doi:10.5281/zenodo.25480907.
+H. Brunander, E. Ricci and W. Dobrautz, submitted (2026). Data version 1.1.2; all versions: doi:10.5281/zenodo.25480907.
 
-This repository contains the inputs, the processed results and the scripts behind the figures and tables of the
-main text, and two tables of the supplementary material (SM) that use the same calculations. Every data figure and
-both tables can be regenerated from the files here (see [Regenerating the figures](#regenerating-the-figures)).
+This repository contains the inputs, the processed results and the scripts behind the data figures of the main text
+and behind the tables and figures of the supplementary material (SM) listed in [Figures and tables](#figures-and-tables).
+All of them can be regenerated from the files here (see [Regenerating the figures](#regenerating-the-figures)).
 
 Not included, because they can be regenerated from the inputs or are too large: the measured and simulated samples,
 the quantum circuits, the Krylov and exact state vectors, and the scratch files of OpenMolcas.

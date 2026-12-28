@@ -16,7 +16,7 @@
       "affiliation": "Center for Advanced Systems Understanding (CASUS); Helmholtz-Zentrum Dresden-Rossendorf (HZDR); Technical University Dresden; Center for Scalable Data Analytics and Artificial Intelligence (ScaDS.AI) Dresden/Leipzig"
     }
   ],
-  "description": "Inputs (geometries, OpenMolcas inputs, orbitals, FCIDUMPs), processed results and scripts behind the figures and tables of the main text of the paper, and two tables of its supplementary material. All data figures and both tables can be regenerated from these files.",
+  "description": "Inputs (geometries, OpenMolcas inputs, orbitals, FCIDUMPs), processed results and scripts behind the data figures of the main text of the paper and behind the tables and figures of its supplementary material listed in the README. All of them can be regenerated from these files.",
   "license": "CC-BY-4.0",
   "keywords": [
     "CASSCF",
@@ -47,5 +47,5 @@
       "resource_type": "software"
     }
   ],
-  "version": "1.1.1"
+  "version": "1.1.2"
 }
