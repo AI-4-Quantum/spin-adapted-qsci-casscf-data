@@ -1,0 +1,27 @@
+{"request": 100000, "seconds": 0.6769029159913771, "energies": [-109.00145126865264], "n_configurations": 22, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 200020, "seconds": 0.1402682089828886, "energies": [-109.05415527066647], "n_configurations": 25, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 300030, "seconds": 0.14376562502002344, "energies": [-109.06391173505423], "n_configurations": 28, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 400040, "seconds": 0.14335408300394192, "energies": [-109.06928153659004], "n_configurations": 30, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 500050, "seconds": 0.1438529579900205, "energies": [-109.07142261831055], "n_configurations": 34, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 600060, "seconds": 0.15616987500106916, "energies": [-109.07266622043474], "n_configurations": 35, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 700070, "seconds": 0.14575437497114763, "energies": [-109.073531906627], "n_configurations": 36, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 800080, "seconds": 0.143700834014453, "energies": [-109.07393188127827], "n_configurations": 37, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 900090, "seconds": 0.14599670801544562, "energies": [-109.07398035215125], "n_configurations": 37, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 1000100, "seconds": 0.1772612919448875, "energies": [-109.07425583437863], "n_configurations": 37, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 1100110, "seconds": 0.14821283402852714, "energies": [-109.07439707037794], "n_configurations": 37, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 1200120, "seconds": 0.14727329200832173, "energies": [-109.07463650673537], "n_configurations": 37, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 1300130, "seconds": 0.14395645802142099, "energies": [-109.07450804925206], "n_configurations": 37, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 1400140, "seconds": 0.14738108299206942, "energies": [-109.07463808856228], "n_configurations": 38, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 1500150, "seconds": 0.14511783397756517, "energies": [-109.07465379128706], "n_configurations": 38, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 1600160, "seconds": 0.14455287501914427, "energies": [-109.07467695025242], "n_configurations": 38, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 1700170, "seconds": 0.14652408298570663, "energies": [-109.07493070817097], "n_configurations": 38, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 1800180, "seconds": 0.1467071670340374, "energies": [-109.07460615808043], "n_configurations": 38, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 1900190, "seconds": 0.14834587497171015, "energies": [-109.07490746871503], "n_configurations": 38, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 2000200, "seconds": 0.14623712503816932, "energies": [-109.07494825997206], "n_configurations": 38, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 2100210, "seconds": 0.14365391700994223, "energies": [-109.07494823739442], "n_configurations": 38, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 2200220, "seconds": 0.143728666997049, "energies": [-109.07494979032644], "n_configurations": 38, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 2300230, "seconds": 0.1401062909862958, "energies": [-109.0749504243079], "n_configurations": 38, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 2400240, "seconds": 0.0836915000109002, "energies": [-109.0749507746381], "n_configurations": 38, "n_used": 0, "shots": 1000, "frozen": true}
+{"request": 2500250, "seconds": 0.08250416698865592, "energies": [-109.07495079605324], "n_configurations": 38, "n_used": 0, "shots": 1000, "frozen": true}
+{"request": 2600260, "seconds": 0.0830434579984285, "energies": [-109.0749507976689], "n_configurations": 38, "n_used": 0, "shots": 1000, "frozen": true}
+{"request": 2700271, "seconds": 0.08225487504387274, "energies": [-109.07495079776503], "n_configurations": 38, "n_used": 0, "shots": 1000, "frozen": true}

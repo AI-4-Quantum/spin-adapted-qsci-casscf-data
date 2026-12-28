@@ -1,0 +1,6 @@
+run n2_cas66_native_native native 
+final energy -109.07506373
+convergence Convergence 10
+rasscf iterations 10
+solver calls 0
+wall seconds 1

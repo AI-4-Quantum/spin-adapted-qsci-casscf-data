@@ -1,0 +1,6 @@
+run n2_cas66_socket_skqd socket --solver sqd-det --det-subspace sampled --accumulate --shots 1000 --seed 0 --freeze-tol 2e-6 --freeze-after 3 --sampler skqd
+final energy -109.07495080
+convergence Convergence 26
+rasscf iterations 26
+solver calls 27
+wall seconds 7

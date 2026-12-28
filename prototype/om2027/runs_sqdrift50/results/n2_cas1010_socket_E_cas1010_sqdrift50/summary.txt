@@ -1,0 +1,6 @@
+run n2_cas1010_socket_E_cas1010_sqdrift50 socket --solver sqd-det --det-subspace sampled --accumulate --shots 10000 --seed 0 --freeze-tol 2e-6 --freeze-after 3 --sampler sqdrift --sqdrift-groups 50 --sqdrift-k 3 --sqdrift-randomizations 100 --sqdrift-no-filter --sqdrift-keep-diagonal
+final energy -109.11897005
+convergence Convergence 99
+rasscf iterations 99
+solver calls 100
+wall seconds 89857

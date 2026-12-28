@@ -1,0 +1,11 @@
+{"request": 100000, "seconds": 27.7998402598314, "energies": [-109.00396058539214], "n_configurations": 26, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 200020, "seconds": 26.935733066871762, "energies": [-109.05638607535388], "n_configurations": 32, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 300030, "seconds": 27.42454322706908, "energies": [-109.0681302710259], "n_configurations": 34, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 400040, "seconds": 27.685555583331734, "energies": [-109.07215859517251], "n_configurations": 37, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 500050, "seconds": 26.252841599285603, "energies": [-109.07369461346242], "n_configurations": 37, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 600060, "seconds": 29.139768046326935, "energies": [-109.07482783419016], "n_configurations": 39, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 700070, "seconds": 27.928299522027373, "energies": [-109.07493343040747], "n_configurations": 40, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 800080, "seconds": 29.412952767219394, "energies": [-109.07495259604299], "n_configurations": 41, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 900090, "seconds": 27.34619108494371, "energies": [-109.0749565606404], "n_configurations": 41, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 1000100, "seconds": 29.022261288948357, "energies": [-109.07495656751598], "n_configurations": 41, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}
+{"request": 1100111, "seconds": 28.115893778391182, "energies": [-109.07495656773796], "n_configurations": 41, "n_used": 1000, "n_valid_n": 1000, "n_valid_ab": 1000, "shots": 1000, "frozen": false}

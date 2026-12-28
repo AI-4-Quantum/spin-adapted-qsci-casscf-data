@@ -6,3 +6,6 @@ __pycache__/
 notes/paper/overleaf/apl/*.tex
 prototype/study_a_orbitals/drafts/*.tex
 prototype/study_b/table_loops_draft.tex
+# logs read by the scripts (RASSCF and server logs of SM Sec. S3, benchmark logs)
+!prototype/om2027/**/*.log
+!prototype/solver_bench/runs_v1/*.log

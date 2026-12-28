@@ -1,0 +1,21 @@
+* OpenMolcas 2027 contribution (2026-10-19): N2 cc-pVDZ, R = 1.2 A, CAS(6e,6o) without symmetry.
+&GATEWAY
+ Coord
+ 2
+
+ N 0.0 0.0 -0.6
+ N 0.0 0.0  0.6
+ Basis = cc-pVDZ
+ Group = nosym
+&SEWARD
+&SCF
+&RASSCF
+ nActEl = 6 0 0
+ Inactive = 4
+ Ras2 = 6
+ Spin = 1
+ Symmetry = 1
+ ITERation = 200 100
+
+SOCKet
+ unix:<tmp>/omq_96747.sock

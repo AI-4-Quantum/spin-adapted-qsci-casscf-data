@@ -1,0 +1,6 @@
+run n2_cas66_socket_sqd socket --solver sqd-det --det-subspace sampled --accumulate --shots 1000 --seed 0 --freeze-tol 2e-6 --freeze-after 3 --sampler lucj --lucj-reps 2
+final energy -109.07092405
+convergence Convergence 28
+rasscf iterations 28
+solver calls 29
+wall seconds 6

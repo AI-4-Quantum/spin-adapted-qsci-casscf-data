@@ -1,0 +1,17 @@
+2026-12-21_20:21:50 start, solver <repo>/build/gss-v1.0.0/build/bin/guga_subspace_solver
+20:21:50 n2_18_sampled_1e4 exit 0
+20:21:50 n2_18_sampled_1e5 exit 0
+20:21:52 n2_18_sampled_1e6 exit 0
+20:22:06 n2_18_sampled_1e7 exit 0
+20:28:14 n2_18_product_1e6 exit 0
+20:28:19 fe_rohf_split_sampled_1e4 exit 0
+20:29:00 fe_rohf_split_sampled_1e5 exit 0
+20:31:36 fe_rohf_split_sampled_1e6 exit 0
+20:41:36 fe_rohf_split_sampled_1e7 exit 0
+21:12:37 fe_rohf_split_product_1e4 exit 0
+21:12:38 fe_rohf_can_sampled_1e4 exit 0
+21:12:45 fe_rohf_can_sampled_1e5 exit 0
+21:13:33 fe_rohf_can_sampled_1e6 exit 0
+21:16:44 fe_rohf_can_sampled_1e7 exit 0
+21:49:48 fe_rohf_can_product_1e4 exit 0
+2026-12-21_21:49:48 done

@@ -1,0 +1,6 @@
+run n2_cas66_socket_vqe socket --solver vqe --ansatz uccsd
+final energy -109.07457901
+convergence Convergence 10
+rasscf iterations 10
+solver calls 11
+wall seconds 38
