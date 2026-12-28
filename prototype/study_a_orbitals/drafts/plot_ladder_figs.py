@@ -267,7 +267,7 @@ def shots_tex(n):
 
 
 def fig_levels(panels, labels="abc", cas_xy=(0.04, 0.97, "left", "top"), row2=1.0, c_ratio=1.0, exact_ref=False,
-               insets=False, label_a=False, vs_s=False, hw_box=(0.16, -0.03, 0.78, 0.37)):
+               insets=False, label_a=False, vs_s=False, hw_box=(0.16, -0.03, 0.78, 0.37), c22_box=(0.68, 0.12, 0.30, 0.24)):
     """E(S) - E(0) against S(S+1) (a Heisenberg ladder is a straight line of slope J): exact ladder and SKQD samples
     at 1e3, 1e4, 1e5 shots, for the Fe2S2 CAS(22e,16o) split-localized basis also the ibm_chicago shots; three panels
     in a 2 x 2 grid, legend in the fourth cell; row2: relative height of the second row, c_ratio: width of panel (c)
@@ -324,7 +324,7 @@ def fig_levels(panels, labels="abc", cas_xy=(0.04, 0.97, "left", "top"), row2=1.
         ax.text(cas_xy[0], cas_xy[1], cas, transform=ax.transAxes, ha=cas_xy[2], va=cas_xy[3], fontsize=7)
         ax.text(-0.02, 1.02, f"({lab})", transform=ax.transAxes, fontweight="bold", ha="right", va="bottom", fontsize=9)
         if insets:  # against S the curves rise steeply at high S: insets further right and down
-            j_inset(ax, panel, box=((0.68, 0.12, 0.30, 0.24) if panel[0] == "C22" else (0.64, 0.13, 0.30, 0.25)) if vs_s else None,
+            j_inset(ax, panel, box=(c22_box if panel[0] == "C22" else (0.64, 0.13, 0.30, 0.25)) if vs_s else None,
                     inline_label=vs_s)
     axes[1, 0].set_xlabel(xlab, labelpad=1)
     axes[0, 1].set_xlabel(xlab, labelpad=1)
@@ -370,6 +370,13 @@ if __name__ == "__main__":
             f.savefig(HERE / f"ladder_levels_jinset.{ext}", dpi=300)
         print(HERE / "ladder_levels_jinset.png")
         sys.exit()
+    if "--draft-hampus-inset" in sys.argv:  # draft 2026-12-28: J inset of (c) at Hampus's position (Overleaf 12-22)
+        f = fig_levels(LOC, row2=1.4, c_ratio=1.45, exact_ref=True, insets=True, label_a=True, vs_s=True,
+                       hw_box=(0.2, -0.08, 0.7, 0.33), c22_box=(0.74, 0.09, 0.30, 0.24))
+        for ext in ("png", "pdf"):
+            f.savefig(HERE / f"ladder_levels_draft_hampus_inset.{ext}", dpi=200)
+        print(HERE / "ladder_levels_draft_hampus_inset.png")
+        sys.exit()
     if "--drafts-1221" in sys.argv:  # drafts for Werner 2026-12-21, not copied into the paper (other file names)
         for name, kw in (("ladder_levels_draft_a", dict(label_a=True)), ("ladder_levels_draft_vsS", dict(label_a=True, vs_s=True)),
                          ("ladder_levels_draft_gap", dict(label_a=True, vs_s=True, hw_box=(0.2, -0.08, 0.7, 0.33)))):
@@ -386,7 +393,7 @@ if __name__ == "__main__":
         print(HERE / "ladder_levels_exactref.png")
         sys.exit()
     # Fig. 8 and the SM figure relative to the exact singlet since 2026-12-17 (Werner)
-    for name, make in (("ladder_J", fig_J), ("ladder_levels", lambda: fig_levels(LOC, row2=1.4, c_ratio=1.45, exact_ref=True, insets=True, label_a=True, vs_s=True, hw_box=(0.2, -0.08, 0.7, 0.33))),  # against S since 2026-12-21 (Werner)
+    for name, make in (("ladder_J", fig_J), ("ladder_levels", lambda: fig_levels(LOC, row2=1.4, c_ratio=1.45, exact_ref=True, insets=True, label_a=True, vs_s=True, hw_box=(0.2, -0.08, 0.7, 0.33), c22_box=(0.74, 0.09, 0.30, 0.24))),  # against S since 2026-12-21 (Werner); inset of (c) at Hampus's position since 2026-12-28
                        ("ladder_levels_si", lambda: fig_levels(SI, cas_xy=(0.96, 0.96, "right", "top"), exact_ref=True, label_a=True, vs_s=True))):
         f = make()
         for ext in ("png", "pdf"):
