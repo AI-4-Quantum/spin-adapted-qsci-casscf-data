@@ -1,6 +1,6 @@
-# Data for "Spin-adapted quantum-selected configuration interaction in complete active space self-consistent field calculations"
+# Data for "Orbital-optimized SU(2) spin-adapted quantum-selected configuration interaction for transition-metal clusters"
 
-H. Brunander, E. Ricci and W. Dobrautz, submitted (2026). Data version 1.1.2; all versions: doi:10.5281/zenodo.25480907.
+H. Brunander, E. Ricci and W. Dobrautz, submitted (2026). Data version 1.1.3; all versions: doi:10.5281/zenodo.25480907.
 
 This repository contains the inputs, the processed results and the scripts behind the data figures of the main text
 and behind the tables and figures of the supplementary material (SM) listed in [Figures and tables](#figures-and-tables).
@@ -54,7 +54,7 @@ unchanged. The table below maps them to the paper.
 | Fig. 8, spin ladder of Fe₂S₂ | `prototype/study_a_orbitals/drafts/plot_ladder_figs.py` | `prototype/study_a_orbitals/runs*/results/`, `prototype/study_a/*/results/`, `prototype/study_c/scans/` |
 | Table S1, cost of the GUGA subspace solver | `prototype/solver_bench/table_cost.py` | `prototype/solver_bench/runs_v1/` (from `run_bench_v1.sh`) |
 | Table S2 and Fig. S1, CASSCF of N₂ with determinant-based QSCI, VQE and VarQITE | `prototype/om2027/make_table.py --apl`, `prototype/om2027/plot_convergence.py --apl` | `prototype/om2027/results/`, `prototype/om2027/runs_sqdrift50/results/` |
-| Table S9, final CASSCF energies and subspaces | `prototype/study_b/table_study_b.py` | `prototype/study_b/summary_*.md` (from `summarize.py`) |
+| Table S9, final CASSCF energies, subspaces and exchange couplings | `prototype/study_b/table_study_b.py` | `prototype/study_b/summary_*.md` (from `summarize.py`), `prototype/study_b/full_ladder/results/` (spin ladders of the final subspaces) |
 | Table S13, exchange couplings | `prototype/study_a_orbitals/drafts/table_ladder_new.py` | as Fig. 8 |
 | CAS(10e,10o) subspace comparison (SM, Figs. S7 and S8) | `prototype/study_a_orbitals/drafts/plot_fig3_new.py` | `prototype/study_a_orbitals/runs*/results/` |
 

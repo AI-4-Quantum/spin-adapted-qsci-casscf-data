@@ -1,5 +1,5 @@
 {
-  "title": "Data for \"Spin-adapted quantum-selected configuration interaction in complete active space self-consistent field calculations\"",
+  "title": "Data for \"Orbital-optimized SU(2) spin-adapted quantum-selected configuration interaction for transition-metal clusters\"",
   "upload_type": "dataset",
   "creators": [
     {
@@ -47,5 +47,5 @@
       "resource_type": "software"
     }
   ],
-  "version": "1.1.2"
+  "version": "1.1.3"
 }

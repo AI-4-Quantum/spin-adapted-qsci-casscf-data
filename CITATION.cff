@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these data, please cite the paper and the data set."
-title: "Data for \"Spin-adapted quantum-selected configuration interaction in complete active space self-consistent field calculations\""
+title: "Data for \"Orbital-optimized SU(2) spin-adapted quantum-selected configuration interaction for transition-metal clusters\""
 type: dataset
 authors:
   - family-names: Brunander
@@ -11,7 +11,7 @@ authors:
     given-names: Werner
     orcid: "https://orcid.org/0000-0001-6479-1874"
     affiliation: "Center for Advanced Systems Understanding (CASUS), Helmholtz-Zentrum Dresden-Rossendorf (HZDR)"
-version: "1.1.2"
+version: "1.1.3"
 doi: "10.5281/zenodo.25480907"
 identifiers:
   - type: doi
@@ -23,10 +23,13 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25506628"
     description: "version 1.1.1"
+  - type: doi
+    value: "10.5281/zenodo.25725694"
+    description: "version 1.1.2"
 license: CC-BY-4.0
 preferred-citation:
   type: article
-  title: "Spin-adapted quantum-selected configuration interaction in complete active space self-consistent field calculations"
+  title: "Orbital-optimized SU(2) spin-adapted quantum-selected configuration interaction for transition-metal clusters"
   authors:
     - family-names: Brunander
       given-names: Hampus

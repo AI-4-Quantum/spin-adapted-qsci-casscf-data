@@ -1,6 +1,7 @@
 """Schematic of the exact gate removal of SqDRIFT circuits that start from a determinant (Sec. III B, hwlib.simplify),
-2026-12-16, two panels; every drawn term is judged against the start determinant (Werner: no superposition, no labels
-above the terms, the cascade after kept terms is left out of the schematic):
+2026-12-16, two panels (Werner: no superposition, no labels above the terms). Since 2026-12-29 the terms are judged as in
+the circuits (Sec. II B): a kept term leaves its spin orbitals neither certainly occupied nor certainly empty, so that
+later terms on them have to stay; the omitted terms of (a) are therefore drawn before the first kept one:
 
 (a) N2, RHF determinant: bonding orbitals (sigma, pi) occupied, antibonding (sigma*, pi*) empty. Terms that move
     electrons from bonding to antibonding orbitals act.
@@ -38,9 +39,9 @@ N2 = dict(
     wires=[(r"$\sigma$", 1), (r"$\pi$", 1), (r"$\sigma^*$", 0), (r"$\pi^*$", 0),
            (r"$\sigma$", 1), (r"$\pi$", 1), (r"$\sigma^*$", 0), (r"$\pi^*$", 0)],
     terms=[("count", (0, 4)),
-           ("move", (1, 5), (3, 7)),  # pi -> pi* (both spins)
            ("move", (0,), (1,)),  # sigma -> pi, both occupied
            ("count", (1, 6)),
+           ("move", (1, 5), (3, 7)),  # pi -> pi* (both spins); no omitted term on these orbitals after it
            ("move", (4,), (6,)),  # sigma -> sigma* (beta)
            ("move", (0,), (2,))])  # sigma -> sigma* (alpha)
 FE = dict(
@@ -81,6 +82,9 @@ def panel(ax, spec):
         ax.plot([x0, xend], [y(w)] * 2, color=c, lw=lw, solid_capstyle="butt", zorder=1)
     for x, t in zip(xs, terms):
         kp = can_act(t, state)
+        if kp and t[0] == "move":  # from here on these spin orbitals are no longer certainly occupied or empty
+            for w in t[1] + t[2]:
+                state[w] = None
         ws = t[1] + t[2] if t[0] == "move" else t[1]
         lo, hi = min(ws, key=y), max(ws, key=y)
         c = KEPT if kp else LEFT

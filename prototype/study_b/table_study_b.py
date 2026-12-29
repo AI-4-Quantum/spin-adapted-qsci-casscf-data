@@ -5,9 +5,12 @@ Usage: python summarize.py full full_b3mr full_rerun > summary_all.md; python ta
 (--draft: write table_loops_draft.tex here instead of the paper's table)
 """
 
+import json
 import re
 import sys
 from pathlib import Path
+
+import numpy as np
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "notes" / "paper" / "overleaf" / "apl" / "table_loops.tex"
@@ -51,6 +54,23 @@ def settings():
     return out
 
 
+# setting -> stem of its runs in full_ladder (final CASSCF calculations repeated with --extra-spins, same seeds)
+LADDER = {"B4_Fe2S2keep_gugaexact": "B4_Fe2S2keep_gugaexact", "B2_Fe2S2keep_skqd_bs_1000": "B2_Fe2S2keep_skqd_bs_1000",
+          "B4_Fe2S2keep_sqdrift_bs": "B4_Fe2S2keep_sqdrift_bs"}
+
+
+def exchange(stem):
+    """J (cm^-1) of the ladder of the last solver call, slope of E(S) - E(0) against S(S+1) with free intercept, one
+    value per seed (Sec. III D of the main text)."""
+    out = []
+    for f in sorted((HERE / "full_ladder" / "results").glob(f"*_{stem}_s[0-9]/solver.jsonl")):
+        rec = json.loads(f.read_text().strip().splitlines()[-1])
+        e = np.array([rec["energies"][0]] + [rec["spin_ladder"][str(2 * s)]["energy"] for s in range(1, 6)])
+        ss = np.arange(6)
+        out.append(np.polyfit(ss * (ss + 1), (e - e[0]) * 219474.6313632, 1)[0])
+    return out
+
+
 def rng(text, fmt):
     """median [min, max]; fmt(x) formats a number, or fmt(median) returns that formatter (same digits in a cell)."""
     m = re.match(r"([-\d.]+)(?: \[([-\d.]+), ([-\d.]+)\])?", text)
@@ -64,17 +84,19 @@ def main():
     s = settings()
     num = lambda x: f"{int(round(x)):,}".replace(",", "\\,")
     err = lambda ref: (lambda x: f"{x:.3f}") if ref < 1 else (lambda x: f"{x:.2f}") if ref < 10 else (lambda x: f"{x:.1f}")
-    lines = [r"\begin{tabular}{llrrr}", r"\hline\hline",
-             r"setting & samples & $\Delta E$ (mH) & iterations & CSFs \\", r"\hline"]
+    lines = [r"\begin{tabular}{llrrrr}", r"\hline\hline",
+             r"setting & samples & $\Delta E$ (mH) & iterations & CSFs & $J$ (cm$^{-1}$) \\", r"\hline"]
     for key, system, samples in ROWS:
         if key is None:
-            lines.append(rf"\multicolumn{{5}}{{l}}{{\emph{{{system}}}}} \\")
+            lines.append(rf"\multicolumn{{6}}{{l}}{{\emph{{{system}}}}} \\")
             continue
         r = s[key]
         share = r["share"].split()[0]
         it = rng(r["it"], lambda x: str(int(x))) + ("$^a$" if r["conv"] == "0" else "$^c$" if r["conv"] != r["n"] else "")
+        j = exchange(LADDER[key]) if key in LADDER else []
+        jt = f"{np.median(j):.1f} [{min(j):.1f}, {max(j):.1f}]" if j else ""
         lines.append(f"{system} & {samples} & {rng(r['err'], err)} & {it} & "
-                     f"{rng(r['csf'], num)} ({share}\\,\\%) \\\\")
+                     f"{rng(r['csf'], num)} ({share}\\,\\%) & {jt} \\\\")
     lines += [r"\hline\hline", r"\end{tabular}", ""]
     out = HERE / "table_loops_draft.tex" if "--draft" in sys.argv else OUT
     out.write_text("\n".join(lines))
