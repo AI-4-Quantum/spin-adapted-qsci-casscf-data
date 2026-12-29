@@ -45,10 +45,10 @@ unchanged. The table below maps them to the paper.
 
 | item | script | data |
 |---|---|---|
-| Fig. 3, subspace dimension and error in the larger active spaces | `prototype/study_c/drafts/plot_fig78_rohf.py` (`fig7_two`) | `prototype/study_c/scans/` |
-| Fig. 4, error against the number of shots for all sample sources | same script (`fig_samplers_col`) | `prototype/study_c/scans/` |
-| Fig. 5, SqDRIFT samples from `ibm_chicago` | `prototype/qpu/sqdrift_hw/hw_plot_ref22.py` | `prototype/qpu/sqdrift_hw/hw/`, `prototype/qpu/runs/*/snapshot.json`, `prototype/study_a_orbitals/runs/results/`, `prototype/study_c/scans/` |
-| Fig. 6, removal of drawn SqDRIFT terms | `prototype/qpu/sqdrift_hw/plot_gate_removal.py` | computed in the script |
+| Fig. 2, removal of drawn SqDRIFT terms | `prototype/qpu/sqdrift_hw/plot_gate_removal.py` | computed in the script |
+| Fig. 4, subspace dimension and error in the larger active spaces | `prototype/study_c/drafts/plot_fig78_rohf.py` (`fig7_two`) | `prototype/study_c/scans/` |
+| Fig. 5, error against the number of shots for all sample sources | same script (`fig_samplers_col`) | `prototype/study_c/scans/` |
+| Fig. 6, SqDRIFT samples from `ibm_chicago` | `prototype/qpu/sqdrift_hw/hw_plot_ref22.py` | `prototype/qpu/sqdrift_hw/hw/`, `prototype/qpu/runs/*/snapshot.json`, `prototype/study_a_orbitals/runs/results/`, `prototype/study_c/scans/` |
 | Fig. 7, CASSCF convergence | `prototype/study_b/drafts/plot_loops_figs.py` | `prototype/study_b/full*/results/` |
 | Fig. 8, spin ladder of Fe₂S₂ | `prototype/study_a_orbitals/drafts/plot_ladder_figs.py` | `prototype/study_a_orbitals/runs*/results/`, `prototype/study_a/*/results/`, `prototype/study_c/scans/` |
 | Table S1, cost of the GUGA subspace solver | `prototype/solver_bench/table_cost.py` | `prototype/solver_bench/runs_v1/` (from `run_bench_v1.sh`) |
@@ -100,7 +100,7 @@ cd prototype/om2027 && python make_table.py --apl && python plot_convergence.py 
 cd prototype/solver_bench && python table_cost.py
 ```
 
-The figures are written next to the scripts (Figs. 5, 6 and S1 into `notes/figures/`), the tables into
+The figures are written next to the scripts (Figs. 2, 6 and S1 into `notes/figures/`), the tables into
 `notes/paper/overleaf/apl/`.
 
 ## Licence
