@@ -20,6 +20,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+DRAFT = "--draft" in sys.argv  # Fig. 6 only as hw/fig_hw_large_insets_draft.{png,pdf}, the paper figure stays
 sys.argv = [sys.argv[0]]  # hw_plot_ref reads its flags from argv: defaults (layout insets, no draws)
 
 import matplotlib.pyplot as plt  # noqa: E402
@@ -39,6 +40,7 @@ TITLE22 = "Fe$_2$S$_2$ (22e,16o), split-localized, $N=50$"
 P = W.P
 # y range of the 2 x 2 layout: room for the titles inside the panels (upper right)
 INS_H = {"10": 0.6, "22": 0.7}  # inset heights (axes fraction), smaller in the full-width Fig. 6
+BIG = {}  # label -> (box of the layout inset in axes fractions, marker areas), set in main_csf_all for Fig. 6b, c
 INS_W = 0.36  # inset width (axes fraction; the drawing keeps its aspect), larger since 2026-12-16
 # x range of (b) extended to the left: room for the larger inset
 XLIM = {**R.XLIM, "Fe2S2_rohf_loc_N50_s0_k500": (2.5e2, 1.3e4)}
@@ -82,8 +84,9 @@ def panel_10(ax, label, title, lab):
     P.axes_style(ax, lab)
     title_in(ax, title)
     x0, y0 = R.INSET[label]
-    ins = ax.inset_axes([x0, y0, INS_W, INS_H["10"]])
-    hw_layout.draw(ins, label, small=True, rows=(6, 11), single="0.2")  # one colour in every inset (Werner 2026-12-16): the assignment is in the SM layout figure
+    box, dots = BIG.get(label, ([x0, y0, INS_W, INS_H["10"]], (7, 1.2)))
+    ins = ax.inset_axes(box)
+    hw_layout.draw(ins, label, small=True, rows=(6, 11), single="0.2", dots=dots)  # one colour in every inset (Werner 2026-12-16): the assignment is in the SM layout figure
     ins.set_anchor("SW")
     ax.set_xlim(xlo, xhi)
     ax.set_ylim(*YLIM[label])
@@ -114,8 +117,9 @@ def panel_22(ax, lab):
     ax.plot(s[:, 0], s[:, 2], color=c, ls=ls, marker=mk, ms=4, clip_on=False, zorder=2, **W.EDGE)
     P.axes_style(ax, lab)
     title_in(ax, TITLE22)
-    ins = ax.inset_axes([0.015, 0.03, INS_W, INS_H["22"]])
-    hw_layout.draw(ins, LABEL22, small=True, rows=(4, 11), single="0.2")
+    box, dots = BIG.get(LABEL22, ([0.015, 0.03, INS_W, INS_H["22"]], (7, 1.2)))
+    ins = ax.inset_axes(box)
+    hw_layout.draw(ins, LABEL22, small=True, rows=(4, 11), single="0.2", dots=dots)
     ins.set_anchor("SW")
     ax.set_xlim(2e2, 1.4e7)
     ax.set_ylim(0.2, 300)
@@ -339,6 +343,8 @@ def main_csf_all():
     global INS_W
     INS_W = 0.2
     INS_H.update({"10": 0.36, "22": 0.42})
+    # larger layouts in (b) and (c), where the panels have room (Werner 2026-12-29)
+    BIG.update({W.RUNS[1][0]: ([0.015, 0.03, 0.39, 0.5], (17, 2.2)), LABEL22: ([0.015, 0.03, 0.34, 0.52], (11, 1.8))})
     fig = plt.figure(figsize=(17 * P.CM, 8.4 * P.CM))
     gs = fig.add_gridspec(2, 3)
     top = [fig.add_subplot(gs[0, j]) for j in range(3)]
@@ -377,6 +383,10 @@ def main_csf_all():
                      handletextpad=0.4, borderpad=0.4, columnspacing=1.4, **W.LEGEND_BOX)
     leg.get_frame().set_linewidth(0.6)
     fig.tight_layout(h_pad=0.3, w_pad=0.4, rect=(0, 0, 1, 0.92))
+    if DRAFT:
+        for ext in ("png", "pdf"):
+            fig.savefig(HERE / "hw" / f"fig_hw_large_insets_draft.{ext}", dpi=300)
+        return
     for ext in ("png", "pdf"):
         fig.savefig(HERE / "hw" / f"fig_hw_ref22_csf_all.{ext}", dpi=300)
         fig.savefig(W.R / "notes" / "figures" / f"study_a_hardware.{ext}", dpi=300)  # Fig. 6 since 2026-12-16 (evening)
@@ -385,4 +395,5 @@ def main_csf_all():
 
 if __name__ == "__main__":
     main_csf_all()
-    canonical_si()
+    if not DRAFT:
+        canonical_si()

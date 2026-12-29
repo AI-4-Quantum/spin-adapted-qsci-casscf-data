@@ -48,6 +48,7 @@ unchanged. The table below maps them to the paper.
 | Fig. 2, removal of drawn SqDRIFT terms | `prototype/qpu/sqdrift_hw/plot_gate_removal.py` | computed in the script |
 | Fig. 4, subspace dimension and error in the larger active spaces | `prototype/study_c/drafts/plot_fig78_rohf.py` (`fig7_two`) | `prototype/study_c/scans/` |
 | Fig. 5, error against the number of shots for all sample sources | same script (`fig_samplers_col`) | `prototype/study_c/scans/` |
+| Sec. III A, share of the determinants of the sampled configurations in the α×β product | `prototype/study_c/coupling_share.py` | Krylov states from `prototype/study_c/krylov_c.py`; output in `coupling_share.out` |
 | Fig. 6, SqDRIFT samples from `ibm_chicago` | `prototype/qpu/sqdrift_hw/hw_plot_ref22.py` | `prototype/qpu/sqdrift_hw/hw/`, `prototype/qpu/runs/*/snapshot.json`, `prototype/study_a_orbitals/runs/results/`, `prototype/study_c/scans/` |
 | Fig. 7, CASSCF convergence | `prototype/study_b/drafts/plot_loops_figs.py` | `prototype/study_b/full*/results/` |
 | Fig. 8, spin ladder of Fe₂S₂ | `prototype/study_a_orbitals/drafts/plot_ladder_figs.py` | `prototype/study_a_orbitals/runs*/results/`, `prototype/study_a/*/results/`, `prototype/study_c/scans/` |

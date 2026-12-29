@@ -1,0 +1,16 @@
+seed shots: configurations, determinants of these configurations (closure), dimension of the alpha x beta product, determinants of the closure inside the product
+0 1000 conf 25 closure 3884 product 676 inside 56 share 1.44%
+0 3000 conf 50 closure 7818 product 2916 inside 116 share 1.48%
+0 10000 conf 132 closure 22476 product 15376 inside 370 share 1.65%
+0 30000 conf 268 closure 45082 product 51984 inside 922 share 2.05%
+0 100000 conf 583 closure 92972 product 167281 inside 3400 share 3.66%
+1 1000 conf 24 closure 3682 product 676 inside 56 share 1.52%
+1 3000 conf 59 closure 10136 product 3721 inside 142 share 1.40%
+1 10000 conf 133 closure 23042 product 16384 inside 394 share 1.71%
+1 30000 conf 293 closure 49544 product 59536 inside 1206 share 2.43%
+1 100000 conf 575 closure 89468 product 156025 inside 3060 share 3.42%
+2 1000 conf 25 closure 3752 product 784 inside 62 share 1.65%
+2 3000 conf 48 closure 7910 product 2601 inside 118 share 1.49%
+2 10000 conf 121 closure 21060 product 12769 inside 344 share 1.63%
+2 30000 conf 273 closure 47152 product 51076 inside 986 share 2.09%
+2 100000 conf 584 closure 90940 product 166464 inside 3318 share 3.65%

@@ -37,9 +37,9 @@ def xy(q):
     return q % NCOL, -(q // NCOL)
 
 
-def draw(ax, label, small=False, rows=None, colors=(ALPHA, BETA), single=None):
+def draw(ax, label, small=False, rows=None, colors=(ALPHA, BETA), single=None, dots=(7, 1.2)):
     """single: one colour for all qubits of the region, no orbital labels (a region in which Qiskit chooses the
-    assignment of the spin orbitals per circuit)."""
+    assignment of the spin orbitals per circuit); dots: marker areas of the used and the other qubits (small only)."""
     meta, snap = load(label)
     region = [int(q) for q in meta["region"]]
     n = len(region) // 2
@@ -51,11 +51,11 @@ def draw(ax, label, small=False, rows=None, colors=(ALPHA, BETA), single=None):
         ax.plot([x1, x2], [y1, y2], color="0.15" if used else "0.82", lw=(0.7 if small else 1.6) if used else (0.3 if small else 0.7),
                 zorder=2 if used else 1, solid_capstyle="round")
     rest = [q for q in range(snap["num_qubits"]) if q not in inside]
-    ax.scatter(*np.array([xy(q) for q in rest]).T, s=1.2 if small else 9, color="0.75", zorder=3, lw=0)
+    ax.scatter(*np.array([xy(q) for q in rest]).T, s=dots[1] if small else 9, color="0.75", zorder=3, lw=0)
     for v, q in enumerate(region):
         x, y = xy(q)
         c = single or (colors[0] if v < n else colors[1])
-        ax.scatter([x], [y], s=7 if small else 120, color=c, edgecolor="black", lw=0.2 if small else 0.5, zorder=4)
+        ax.scatter([x], [y], s=dots[0] if small else 120, color=c, edgecolor="black", lw=0.2 if small else 0.5, zorder=4)
         if not small and single is None:
             ax.text(x, y, str(v % n), ha="center", va="center", fontsize=6.5, color="white", zorder=5, fontweight="bold")
     ax.set_xlim(-0.6, NCOL - 0.4)
